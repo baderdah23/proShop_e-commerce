@@ -31,12 +31,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const variantClasses = {
-      primary: "liquid-glass-btn font-bold",
-      secondary: "bg-brand-soft text-brand-deep hover:bg-[#dfeafa] font-bold",
-      outline: "border border-ink/15 bg-surface text-ink hover:border-brand hover:text-brand font-semibold",
+      primary: "action-primary font-bold",
+      secondary: "bg-paper text-black hover:bg-line font-bold",
+      outline: "border border-ink/15 bg-surface text-ink hover:border-ink hover:text-ink font-semibold",
       ghost: "text-muted hover:bg-ink/5 hover:text-ink font-semibold",
-      danger: "bg-sale text-white hover:brightness-95 font-semibold shadow-[0_6px_18px_rgba(229,72,77,0.22)]",
-      success: "bg-[#169f68] text-white hover:brightness-95 font-semibold",
+      danger: "bg-ink text-white hover:brightness-95 font-semibold",
+      success: "bg-ink text-white hover:brightness-95 font-semibold",
     };
 
     return (

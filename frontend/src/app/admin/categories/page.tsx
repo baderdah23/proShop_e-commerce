@@ -19,9 +19,9 @@ export default function AdminCategoriesBrandsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Categories Section */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] space-y-4">
+        <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-line">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand">
+            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
               <Folder01Icon size={20} />
             </span>
             <h3 className="font-black text-base text-ink">فئات المنتجات (Categories)</h3>
@@ -58,7 +58,7 @@ export default function AdminCategoriesBrandsPage() {
                   <span className="font-latin text-[11px] text-muted">{c.name_en} • slug: {c.slug}</span>
                 </div>
                 <button
-                  className="grid size-8 shrink-0 place-items-center rounded-lg border border-sale/20 text-sale hover:bg-sale/10 transition-colors cursor-pointer"
+                  className="grid size-8 shrink-0 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors cursor-pointer"
                 >
                   <Delete01Icon size={14} />
                 </button>
@@ -68,9 +68,9 @@ export default function AdminCategoriesBrandsPage() {
         </div>
 
         {/* Brands Section */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] space-y-4">
+        <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-line">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand">
+            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
               <Tag01Icon size={20} />
             </span>
             <h3 className="font-black text-base text-ink">الماركات والشركات (Brands)</h3>
@@ -86,7 +86,7 @@ export default function AdminCategoriesBrandsPage() {
               label="الرابط (Slug)"
               placeholder="razer"
             />
-            <Button variant="secondary" size="sm" className="w-full gap-2 hover:bg-brand hover:text-white">
+            <Button variant="secondary" size="sm" className="w-full gap-2 hover:bg-ink hover:text-white">
               <Add01Icon size={16} />
               <span>إضافة ماركة جديدة</span>
             </Button>
@@ -100,7 +100,7 @@ export default function AdminCategoriesBrandsPage() {
                   <span className="font-latin text-[11px] text-muted">slug: {b.slug}</span>
                 </div>
                 <button
-                  className="grid size-8 shrink-0 place-items-center rounded-lg border border-sale/20 text-sale hover:bg-sale/10 transition-colors cursor-pointer"
+                  className="grid size-8 shrink-0 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors cursor-pointer"
                 >
                   <Delete01Icon size={14} />
                 </button>

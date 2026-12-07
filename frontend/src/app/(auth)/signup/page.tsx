@@ -5,16 +5,7 @@ import { Navbar } from "@/shared/components/Navbar";
 import { Footer } from "@/shared/components/Footer";
 import { Button } from "@/shared/components/Button";
 import { Input } from "@/shared/components/Input";
-import { BrandMark } from "@/shared/components/BrandMark";
-import {
-  Mail01Icon,
-  LockPasswordIcon,
-  User02Icon,
-  Call02Icon,
-  Store01Icon,
-  ShoppingBag01Icon,
-  Shield01Icon,
-} from "hugeicons-react";
+import { Mail01Icon, LockPasswordIcon, User02Icon, Call02Icon, Store01Icon } from "hugeicons-react";
 import type { FormEvent } from "react";
 import SpinerLoader from "@/shared/components/SpinerLoader";
 import { clientFetch } from "@/lib/api/client";
@@ -76,10 +67,10 @@ export default function SignupPage() {
       <Navbar />
 
       <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-10">
-        <div className="surface w-full max-w-5xl overflow-hidden shadow-[0_30px_80px_-48px_rgba(10,11,10,0.16)] lg:grid lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="surface w-full max-w-5xl overflow-hidden lg:grid lg:grid-cols-[1.05fr_0.95fr]">
           <div className="p-8 sm:p-12 lg:p-14">
             <div className="space-y-3">
-              <span className="eyebrow inline-flex items-center gap-2 text-brand">
+              <span className="eyebrow inline-flex items-center gap-2 text-ink">
                 <Store01Icon size={14} />
                 انضم إلى برو ستور
               </span>
@@ -134,7 +125,7 @@ export default function SignupPage() {
               {error && (
                 <p
                   role="alert"
-                  className="text-sm font-semibold text-sale"
+                  className="text-sm font-semibold text-ink"
                 >
                   {error}
                 </p>
@@ -160,53 +151,17 @@ export default function SignupPage() {
             </form>
 
             <p className="mt-7 border-t border-line pt-6 text-center text-sm text-muted">
-              لديك حساب بالفعل؟{" "}
+              لديك حساب بالفعل؟{""}
               <Link
                 href="/login"
-                className="font-bold text-brand transition-colors hover:text-brand-deep hover:underline"
+                className="font-bold text-ink transition-colors hover:text-black hover:underline"
               >
                 تسجيل الدخول
               </Link>
             </p>
           </div>
 
-          <aside className="blueprint relative hidden overflow-hidden p-12 text-ink lg:flex lg:flex-col lg:justify-between lg:border-s lg:border-line">
-            <BrandMark tone="dark" />
-
-            <div className="relative z-10 space-y-7">
-              <span className="font-latin text-[11px] font-bold tracking-[0.22em] text-muted">
-                PROSTORE / MEMBERSHIP
-              </span>
-              <h2 className="max-w-sm text-4xl font-black leading-[1.15] tracking-[-0.035em] text-ink xl:text-5xl">
-                ابدأ بعتاد
-                <br />
-                <span className="text-brand">يليق بطموحك.</span>
-              </h2>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">
-                حساب واحد يجمع طلباتك، كوبوناتك، وكل ما تحتاجه لمتابعة مشترياتك بثقة.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="rounded-2xl border border-line bg-surface/80 p-4">
-                  <ShoppingBag01Icon size={22} className="text-brand" />
-                  <p className="mt-3 text-xs font-bold text-ink">تشكيلة مختارة</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                    أحدث الأجهزة والمكونات
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-line bg-surface/80 p-4">
-                  <Shield01Icon size={22} className="text-brand" />
-                  <p className="mt-3 text-xs font-bold text-ink">تسوق باطمئنان</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                    ضمان معتمد ودعم مستمر
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <p className="font-latin relative z-10 text-[11px] tracking-[0.2em] text-muted">
-              EST. 2026 — PROSTORE
-            </p>
-          </aside>
+          <aside className="account-photo"><p>حساب واحد يجمع طلباتك، كوبوناتك، وكل ما تحتاجه لمتابعة مشترياتك بثقة.</p></aside>
         </div>
       </main>
 

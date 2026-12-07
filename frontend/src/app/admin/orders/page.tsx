@@ -33,7 +33,7 @@ export default function AdminOrdersPage() {
             type="button"
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               tab.active
-                ? "bg-brand text-white shadow-[0_6px_16px_rgba(10,11,10,0.16)]"
+                ? "bg-ink text-white "
                 : "bg-surface text-muted border border-line hover:bg-paper hover:text-ink"
             }`}
           >
@@ -43,7 +43,7 @@ export default function AdminOrdersPage() {
       </div>
 
       {/* Orders Table */}
-      <div className="bg-surface rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-line overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
             <thead className="bg-paper border-b border-line text-muted font-semibold">
@@ -83,11 +83,11 @@ export default function AdminOrdersPage() {
                   </td>
 
                   <td className="py-4 px-4">
-                    {order.status === "delivered" && <Badge variant="active" className="bg-brand-soft text-ink [&>span]:bg-brand">تم التوصيل</Badge>}
-                    {order.status === "processing" && <Badge variant="completed" className="bg-brand-soft text-ink [&>span]:bg-brand">قيد التجهيز</Badge>}
-                    {order.status === "pending" && <Badge variant="pending" className="bg-brand-soft text-ink [&>span]:bg-signal">في الانتظار</Badge>}
-                    {order.status === "shipped" && <Badge variant="completed" className="bg-brand-soft text-ink [&>span]:bg-brand">تم الشحن</Badge>}
-                    {order.status === "cancelled" && <Badge variant="cancelled" className="bg-paper text-sale [&>span]:bg-sale">ملغي</Badge>}
+                    {order.status === "delivered" && <Badge variant="active" className="bg-paper text-ink ">تم التوصيل</Badge>}
+                    {order.status === "processing" && <Badge variant="completed" className="bg-paper text-ink ">قيد التجهيز</Badge>}
+                    {order.status === "pending" && <Badge variant="pending" className="bg-paper text-ink ">في الانتظار</Badge>}
+                    {order.status === "shipped" && <Badge variant="completed" className="bg-paper text-ink ">تم الشحن</Badge>}
+                    {order.status === "cancelled" && <Badge variant="cancelled" className="bg-paper text-ink ">ملغي</Badge>}
                   </td>
 
                   <td className="py-4 px-4 text-muted">
@@ -105,14 +105,14 @@ export default function AdminOrdersPage() {
                       </button>
                       <button
                         type="button"
-                        className="px-2 py-1 rounded-lg bg-brand-soft text-brand text-[11px] font-semibold hover:bg-brand hover:text-white transition-colors"
+                        className="px-2 py-1 rounded-lg bg-paper text-ink text-[11px] font-semibold hover:bg-ink hover:text-white transition-colors"
                         title="تم الشحن"
                       >
                         شحن
                       </button>
                       <button
                         type="button"
-                        className="px-2 py-1 rounded-lg bg-brand-soft text-brand text-[11px] font-semibold hover:bg-brand hover:text-white transition-colors"
+                        className="px-2 py-1 rounded-lg bg-paper text-ink text-[11px] font-semibold hover:bg-ink hover:text-white transition-colors"
                         title="تم التوصيل"
                       >
                         توصيل

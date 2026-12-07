@@ -50,7 +50,9 @@ export async function serverFetch<T>(
   });
 
   if (!response.ok) {
-    throw new Error(await getErrorMessage(response));
+    throw Object.assign(new Error(await getErrorMessage(response)), {
+      status: response.status,
+    });
   }
 
   if (response.status === 204) {

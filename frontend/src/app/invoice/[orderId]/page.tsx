@@ -53,7 +53,7 @@ export default function InvoicePage({ params }: { params: Promise<{ orderId: str
       <main className="shell flex-1 py-10 sm:py-14">
         <div className="print:hidden mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4">
           <Button type="button">طباعة الفاتورة</Button>
-          <Link href="/account" className="text-[13px] font-bold text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-deep">العودة لحسابي</Link>
+          <Link href="/account" className="text-[13px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">العودة لحسابي</Link>
         </div>
 
         {invoice && <InvoiceDoc invoice={invoice} />}
@@ -66,15 +66,15 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
   const { order } = invoice;
   const items = order.items || [];
   return (
-    <div className="rounded-[28px] border border-line bg-surface p-6 shadow-[0_10px_40px_rgba(10,11,10,0.06)] sm:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
+    <div className="rounded-xl border border-line bg-surface p-6 sm:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
       <header className="flex flex-wrap items-start justify-between gap-5 border-b border-line pb-7">
         <div>
-          <span className="eyebrow flex items-center gap-2 text-brand">
-            <span className="size-1.5 rounded-full bg-signal" />
+          <span className="eyebrow flex items-center gap-2 text-ink">
+            <span className="size-1.5 rounded-full bg-ink" />
             PROSTORE / INVOICE
           </span>
           <h1 className="mt-2 text-[26px] font-black tracking-tight text-ink">برو ستور</h1>
-          <span className="mt-3 block h-0.5 w-10 rounded-full bg-signal" />
+          <span className="mt-3 block h-0.5 w-10 rounded-full bg-ink" />
           <p className="font-latin mt-1 text-xs text-muted">× {invoice.invoiceNumber}</p>
         </div>
         <div className="text-end">
@@ -85,13 +85,13 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
 
       <div className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-2 sm:gap-6">
         <div className="rounded-2xl border border-line bg-paper p-4 text-[13px] leading-6">
-          <p className="eyebrow mb-3 text-brand">معلومات العميل</p>
+          <p className="eyebrow mb-3 text-ink">معلومات العميل</p>
           <p className="font-bold text-ink">{order.customer_name || order.full_name}</p>
           <p className="font-latin text-muted" dir="ltr">{order.phone || "—"}</p>
           <p className="text-muted">{[order.city, order.street, order.building, order.country].filter(Boolean).join("، ")}</p>
         </div>
         <div className="rounded-2xl border border-line bg-paper p-4 text-[13px] leading-6">
-          <p className="eyebrow mb-3 text-brand">معلومات الطلب</p>
+          <p className="eyebrow mb-3 text-ink">معلومات الطلب</p>
           <p className="text-muted">رقم الطلب: <strong className="font-latin font-black text-ink">{order.order_number}</strong></p>
           <p className="text-muted">الحالة: <strong className="font-black text-ink">{statusLabels[order.status] || order.status}</strong></p>
           {invoice.payment && (
@@ -127,7 +127,7 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
         <div className="rounded-2xl border border-line bg-paper p-5">
           <div className="flex justify-between"><span className="text-muted">المجموع الفرعي</span><strong className="font-latin font-bold text-ink">{formatPrice(Number(order.subtotal))}</strong></div>
           {Number(order.discount_amount) > 0 && (
-            <div className="mt-2 flex justify-between text-brand-deep">
+            <div className="mt-2 flex justify-between text-black">
               <span className="text-muted">الخصم</span>
               <strong className="font-latin font-bold">-{formatPrice(Number(order.discount_amount))}</strong>
             </div>
@@ -135,7 +135,7 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
           <div className="mt-2 flex justify-between"><span className="text-muted">الشحن</span><strong className="font-latin font-bold text-ink">{formatPrice(Number(order.shipping_fee))}</strong></div>
           <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
             <span className="text-sm font-black text-ink">الإجمالي</span>
-            <strong className="font-latin text-2xl font-black leading-none tracking-[-0.03em] text-brand-deep">{formatPrice(Number(order.total_amount))}</strong>
+            <strong className="font-latin text-2xl font-black leading-none tracking-[-0.03em] text-black">{formatPrice(Number(order.total_amount))}</strong>
           </div>
         </div>
       </div>

@@ -103,7 +103,7 @@ export const toast = {
 
 const typeStyles: Record<ToastType, { chip: string; icon: React.ReactNode }> = {
   success: {
-    chip: "text-[#16A34A] bg-[#DCFCE7]",
+    chip: "text-ink bg-paper",
     icon: (
       <svg
         viewBox="0 0 20 20"
@@ -120,7 +120,7 @@ const typeStyles: Record<ToastType, { chip: string; icon: React.ReactNode }> = {
     ),
   },
   error: {
-    chip: "text-[#DC2626] bg-[#FEE2E2]",
+    chip: "text-ink bg-paper",
     icon: (
       <svg
         viewBox="0 0 20 20"
@@ -133,7 +133,7 @@ const typeStyles: Record<ToastType, { chip: string; icon: React.ReactNode }> = {
     ),
   },
   info: {
-    chip: "text-ink bg-brand-soft",
+    chip: "text-ink bg-paper",
     icon: (
       <svg
         viewBox="0 0 20 20"
@@ -158,7 +158,7 @@ function ToastCard({ item }: { item: ToastItem }) {
     <div
       role="status"
       dir="rtl"
-      className="toast-item pointer-events-auto flex w-full items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[0_18px_45px_rgba(16,22,30,0.16)]"
+      className="pointer-events-auto flex w-full items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3"
     >
       <span
         className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center ${style.chip}`}

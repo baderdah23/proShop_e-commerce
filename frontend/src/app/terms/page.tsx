@@ -12,11 +12,11 @@ export default function TermsPage() {
         <div className="mx-auto max-w-4xl">
           <header className="border-b border-line pb-8">
             <div className="flex items-center gap-3">
-              <span className="size-2 rounded-full bg-signal" aria-hidden="true" />
+              <span className="size-2 rounded-full bg-ink" aria-hidden="true" />
               <span className="eyebrow font-latin text-muted">PROSTORE / TERMS</span>
             </div>
             <div className="mt-6 flex items-start gap-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-white">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-white">
                 <File01Icon size={24} />
               </span>
               <div>
@@ -31,7 +31,7 @@ export default function TermsPage() {
           <div className="surface mt-10 p-8 sm:p-12">
             <div className="divide-y divide-line">
               <section className="py-8 first:pt-0 last:pb-0">
-                <h2 className="border-s-2 border-brand ps-4 text-base font-black text-ink">
+                <h2 className="border-s-2 border-ink ps-4 text-base font-black text-ink">
                   1. شروط الضمان والاستبدال
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted sm:text-[15px]">
@@ -40,7 +40,7 @@ export default function TermsPage() {
               </section>
 
               <section className="py-8 first:pt-0 last:pb-0">
-                <h2 className="border-s-2 border-brand ps-4 text-base font-black text-ink">
+                <h2 className="border-s-2 border-ink ps-4 text-base font-black text-ink">
                   2. سياسة الشحن والتوصيل
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted sm:text-[15px]">
@@ -49,7 +49,7 @@ export default function TermsPage() {
               </section>
 
               <section className="py-8 first:pt-0 last:pb-0">
-                <h2 className="border-s-2 border-brand ps-4 text-base font-black text-ink">
+                <h2 className="border-s-2 border-ink ps-4 text-base font-black text-ink">
                   3. الإلغاء والاسترجاع
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted sm:text-[15px]">

@@ -16,7 +16,7 @@ export default function NewProductPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/products"
-            className="grid size-9 place-items-center rounded-xl border border-line text-muted hover:bg-surface hover:text-brand transition-colors"
+            className="grid size-9 place-items-center rounded-xl border border-line text-muted hover:bg-surface hover:text-ink transition-colors"
           >
             <ArrowRight01Icon size={18} />
           </Link>
@@ -32,7 +32,7 @@ export default function NewProductPage() {
       {/* Product Form */}
       <form className="space-y-6">
         {/* Basic Information */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] space-y-4">
+        <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <h3 className="text-sm font-black text-ink pb-3 border-b border-line">
             البيانات الأساسية للمنتج
           </h3>
@@ -70,7 +70,7 @@ export default function NewProductPage() {
               <label className="text-xs font-bold text-muted block mb-1.5">
                 الفئة الأساسية (Category)
               </label>
-              <select className="w-full px-4 py-2.5 rounded-xl text-sm bg-paper text-ink border border-line focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all">
+              <select className="w-full px-4 py-2.5 rounded-xl text-sm bg-paper text-ink border border-line focus:border-ink focus:ring-4 focus:ring-ink/10 focus:outline-none transition-all">
                 {categories.map((c) => (
                   <option key={c.category_id} value={c.category_id}>
                     {c.name_ar} ({c.name_en})
@@ -83,7 +83,7 @@ export default function NewProductPage() {
               <label className="text-xs font-bold text-muted block mb-1.5">
                 الماركة (Brand)
               </label>
-              <select className="w-full px-4 py-2.5 rounded-xl text-sm bg-paper text-ink border border-line focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all">
+              <select className="w-full px-4 py-2.5 rounded-xl text-sm bg-paper text-ink border border-line focus:border-ink focus:ring-4 focus:ring-ink/10 focus:outline-none transition-all">
                 {brands.map((b) => (
                   <option key={b.brand_id} value={b.brand_id}>
                     {b.name}
@@ -95,7 +95,7 @@ export default function NewProductPage() {
         </div>
 
         {/* Pricing & Inventory */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] space-y-4">
+        <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <h3 className="text-sm font-black text-ink pb-3 border-b border-line">
             الأسعار والمخزون والضمان
           </h3>
@@ -138,7 +138,7 @@ export default function NewProductPage() {
         </div>
 
         {/* Multilingual Descriptions & Specs */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] space-y-4">
+        <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <h3 className="text-sm font-black text-ink pb-3 border-b border-line">
             الوصف والمواصفات الفنية (عربي + إنجليزي)
           </h3>
@@ -151,7 +151,7 @@ export default function NewProductPage() {
               <textarea
                 rows={3}
                 placeholder="اكتب وصفاً مفصلاً للمنتج باللغة العربية..."
-                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all"
+                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-ink focus:ring-4 focus:ring-ink/10 focus:outline-none transition-all"
               />
             </div>
 
@@ -162,7 +162,7 @@ export default function NewProductPage() {
               <textarea
                 rows={3}
                 placeholder="Product detailed description in English..."
-                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all"
+                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-ink focus:ring-4 focus:ring-ink/10 focus:outline-none transition-all"
               />
             </div>
 
@@ -173,7 +173,7 @@ export default function NewProductPage() {
               <textarea
                 rows={2}
                 placeholder="ذاكرة 24GB | تردد 2600MHz | استهلاك 450W"
-                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all"
+                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-ink focus:ring-4 focus:ring-ink/10 focus:outline-none transition-all"
               />
             </div>
 
@@ -184,7 +184,7 @@ export default function NewProductPage() {
               <textarea
                 rows={2}
                 placeholder="24GB GDDR6X | 2600MHz Boost | 450W TDP"
-                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none transition-all"
+                className="w-full p-3 rounded-xl text-sm bg-paper text-ink border border-line placeholder:text-muted/70 focus:border-ink focus:ring-4 focus:ring-ink/10 focus:outline-none transition-all"
               />
             </div>
           </div>

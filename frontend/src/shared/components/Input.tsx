@@ -31,15 +31,15 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             className={cn(
               "h-12 w-full rounded-xl border border-line bg-surface px-4 text-[13px] text-ink outline-none transition-all placeholder:text-muted/70",
-              "hover:border-ink/20 focus:border-brand focus:ring-4 focus:ring-brand/10",
+              "hover:border-ink/20 focus:border-ink focus:ring-4 focus:ring-ink/10",
               icon && "ps-11",
-              error && "border-sale bg-[#fff5f5] focus:border-sale focus:ring-sale/10",
+              error && "border-ink bg-paper focus:border-ink focus:ring-ink/10",
               className,
             )}
             {...props}
           />
         </div>
-        {error && <p className="text-[11px] font-semibold text-sale">{error}</p>}
+        {error && <p className="text-[11px] font-semibold text-ink">{error}</p>}
       </div>
     );
   },

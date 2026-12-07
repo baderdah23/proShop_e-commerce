@@ -38,7 +38,7 @@ export default function AdminCustomersPage() {
         </p>
       </div>
 
-      <div className="bg-surface rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-line overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
             <thead className="bg-paper border-b border-line text-muted font-semibold">
@@ -57,7 +57,7 @@ export default function AdminCustomersPage() {
                 <tr key={c.id} className="hover:bg-paper/70 transition-colors">
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand font-bold">
+                      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-paper text-ink font-bold">
                         {c.name.charAt(0)}
                       </div>
                       <div>
@@ -73,7 +73,7 @@ export default function AdminCustomersPage() {
 
                   <td className="py-3.5 px-4">
                     {c.role === "admin" ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-deep bg-brand-soft px-2 py-0.5 rounded-md">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-black bg-paper px-2 py-0.5 rounded-md">
                         <Shield01Icon size={12} />
                         <span>مدير (Admin)</span>
                       </span>
@@ -87,7 +87,7 @@ export default function AdminCustomersPage() {
                   <td className="py-3.5 px-4 font-latin font-bold tabular-nums text-ink">${c.totalSpent}</td>
 
                   <td className="py-3.5 px-4">
-                    {c.isActive ? <Badge variant="active" className="bg-brand-soft text-ink [&>span]:bg-brand">نشط</Badge> : <Badge variant="cancelled" className="bg-paper text-sale [&>span]:bg-sale">محظور</Badge>}
+                    {c.isActive ? <Badge variant="active" className="bg-paper text-ink ">نشط</Badge> : <Badge variant="cancelled" className="bg-paper text-ink ">محظور</Badge>}
                   </td>
 
                   <td className="py-3.5 px-4 text-muted">{formatDate(c.joinedDate)}</td>

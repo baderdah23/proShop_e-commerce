@@ -20,9 +20,9 @@ export default function AdminCouponsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Create Coupon Form (Col Span 1) */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] h-fit">
+        <div className="bg-surface p-6 rounded-2xl border border-line h-fit">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-line">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand">
+            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
               <Ticket01Icon size={18} />
             </span>
             <h3 className="font-black text-sm text-ink">إضافة كوبون جديد</h3>
@@ -43,13 +43,13 @@ export default function AdminCouponsPage() {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  className="py-2.5 text-xs font-bold rounded-xl border border-brand bg-brand-soft text-brand-deep transition-all"
+                  className="py-2.5 text-xs font-bold rounded-xl border border-ink bg-paper text-black transition-all"
                 >
                   نسبة مئوية (%)
                 </button>
                 <button
                   type="button"
-                  className="py-2.5 text-xs font-bold rounded-xl border border-line text-muted hover:border-brand/40 hover:text-brand transition-all"
+                  className="py-2.5 text-xs font-bold rounded-xl border border-line text-muted hover:border-ink/40 hover:text-ink transition-all"
                 >
                   مبلغ ثابت ($)
                 </button>
@@ -79,7 +79,7 @@ export default function AdminCouponsPage() {
         </div>
 
         {/* Coupons List (Col Span 2) */}
-        <div className="lg:col-span-2 bg-surface rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] overflow-hidden">
+        <div className="lg:col-span-2 bg-surface rounded-2xl border border-line overflow-hidden">
           <div className="p-4 border-b border-line flex items-center justify-between gap-4">
             <h3 className="font-black text-sm text-ink">الكوبونات المسجلة</h3>
             <span className="text-xs text-muted tabular-nums">{coupons.length} كوبون نشط</span>
@@ -101,7 +101,7 @@ export default function AdminCouponsPage() {
                 {coupons.map((c) => (
                   <tr key={c.coupon_id} className="hover:bg-paper/70 transition-colors">
                     <td className="py-3.5 px-4">
-                      <span className="font-latin font-bold text-xs text-brand-deep bg-brand-soft px-2 py-0.5 rounded-md">
+                      <span className="font-latin font-bold text-xs text-black bg-paper px-2 py-0.5 rounded-md">
                         {c.code}
                       </span>
                     </td>
@@ -115,12 +115,12 @@ export default function AdminCouponsPage() {
                       {c.used_count} / {c.max_uses}
                     </td>
                     <td className="py-3.5 px-4">
-                      {c.is_active ? <Badge variant="active" className="bg-brand-soft text-ink [&>span]:bg-brand">نشط</Badge> : <Badge variant="cancelled" className="bg-paper text-sale [&>span]:bg-sale">معطل</Badge>}
+                      {c.is_active ? <Badge variant="active" className="bg-paper text-ink ">نشط</Badge> : <Badge variant="cancelled" className="bg-paper text-ink ">معطل</Badge>}
                     </td>
                     <td className="py-3.5 px-4 text-end">
                       <button
                         type="button"
-                        className="grid size-8 place-items-center rounded-lg border border-sale/20 text-sale hover:bg-sale/10 transition-colors"
+                        className="grid size-8 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors"
                       >
                         <Delete01Icon size={14} />
                       </button>

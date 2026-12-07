@@ -15,7 +15,7 @@ export default function AdminReviewsPage() {
         </p>
       </div>
 
-      <div className="bg-surface rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-line overflow-hidden">
         <div className="divide-y divide-line">
           {reviews.map((rev) => (
             <div key={rev.review_id} className="p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
@@ -32,13 +32,13 @@ export default function AdminReviewsPage() {
                 <p className="text-sm leading-relaxed text-muted max-w-2xl bg-paper p-4 rounded-xl border border-line">
                   &ldquo;{rev.comment}&rdquo;
                 </p>
-                <div className="font-latin text-[11px] font-semibold text-brand">معرف المنتج: {rev.product_id}</div>
+                <div className="font-latin text-[11px] font-semibold text-ink">معرف المنتج: {rev.product_id}</div>
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center">
                 <button
                   type="button"
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sale/20 text-sale hover:bg-sale/10 text-xs font-semibold transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-ink/20 text-ink hover:bg-ink/10 text-xs font-semibold transition-colors"
                 >
                   <Delete01Icon size={14} />
                   <span>حذف التقييم</span>

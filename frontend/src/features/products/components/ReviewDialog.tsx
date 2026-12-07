@@ -85,14 +85,14 @@ export function ReviewDialog({
         aria-modal="true"
         aria-labelledby="review-dialog-title"
         tabIndex={-1}
-        className="relative w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-[0_30px_80px_rgba(10,11,10,0.22)] outline-none focus-visible:border-brand/40 focus-visible:ring-4 focus-visible:ring-brand/15 sm:p-8"
+        className="relative w-full max-w-lg rounded-2xl border border-line bg-surface p-6 outline-none focus-visible:border-ink/40 focus-visible:ring-4 focus-visible:ring-ink/15 sm:p-8"
       >
         <div className="mb-6 flex items-start justify-between gap-4 border-b border-line pb-5">
           <div>
-            <span className="eyebrow flex items-center gap-2 text-brand">
+            <span className="eyebrow flex items-center gap-2 text-ink">
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full bg-signal"
+                className="size-1.5 rounded-full bg-ink"
               />
               CUSTOMER VOICE / 01
             </span>
@@ -110,7 +110,7 @@ export function ReviewDialog({
             type="button"
             onClick={onClose}
             aria-label="إغلاق النافذة"
-            className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-brand hover:bg-brand-soft hover:text-ink"
+            className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-ink hover:bg-paper hover:text-ink"
           >
             <Cancel01Icon size={18} />
           </button>
@@ -119,7 +119,7 @@ export function ReviewDialog({
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           <fieldset>
             <legend className="mb-3 text-[12px] font-bold text-ink">
-              تقييمك <span className="text-sale">*</span>
+              تقييمك <span className="text-ink">*</span>
             </legend>
             <div
               className="flex items-center gap-1"
@@ -136,12 +136,12 @@ export function ReviewDialog({
                     aria-label={`تقييم ${starValue} من 5`}
                     onClick={() => setRating(starValue)}
                     onMouseEnter={() => setHoveredRating(starValue)}
-                    className="cursor-pointer rounded-lg p-1.5 transition-transform hover:scale-110 focus-visible:ring-4 focus-visible:ring-brand/15"
+                    className="cursor-pointer rounded-lg p-1.5 transition-transform hover:scale-110 focus-visible:ring-4 focus-visible:ring-ink/15"
                   >
                     <StarIcon
                       size={28}
                       className={
-                        isFilled ? "fill-brand text-brand" : "text-line"
+                        isFilled ? "fill-ink text-ink" : "text-line"
                       }
                     />
                   </button>
@@ -160,7 +160,7 @@ export function ReviewDialog({
               htmlFor="review-comment"
               className="mb-2.5 block text-[12px] font-bold text-ink"
             >
-              تعليقك <span className="text-sale">*</span>
+              تعليقك <span className="text-ink">*</span>
             </label>
             <textarea
               id="review-comment"
@@ -170,7 +170,7 @@ export function ReviewDialog({
               rows={4}
               required
               placeholder="شاركنا تجربتك مع هذا المنتج..."
-              className="w-full resize-none rounded-xl border border-line bg-paper px-4 py-3 text-[13px] leading-7 text-ink outline-none transition-all placeholder:text-muted/70 focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/10"
+              className="w-full resize-none rounded-xl border border-line bg-paper px-4 py-3 text-[13px] leading-7 text-ink outline-none transition-all placeholder:text-muted/70 focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
             />
             <span className="font-latin mt-1 block text-end text-[11px] text-muted">
               {comment.length}/500
@@ -180,7 +180,7 @@ export function ReviewDialog({
           {error && (
             <p
               role="alert"
-              className="rounded-xl border border-sale/20 bg-sale/5 px-3 py-2 text-[12px] font-bold text-sale"
+              className="rounded-xl border border-ink/20 bg-ink/5 px-3 py-2 text-[12px] font-bold text-ink"
             >
               {error}
             </p>

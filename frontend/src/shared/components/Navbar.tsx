@@ -30,31 +30,29 @@ export function Navbar() {
 
   return (
     <header className="relative z-40">
-      <div className="border-b border-line bg-surface text-ink">
+      <div className="bg-ink text-white">
         <div className="shell flex h-9 items-center justify-between gap-4 text-[11px] font-medium">
           <div className="flex items-center gap-2.5">
-            <span className="size-1.5 rounded-full bg-signal" />
+            <span className="size-1.5 rounded-full bg-white" />
             <span>شحن مجاني وسريع للطلبات فوق 100$</span>
           </div>
-          <div className="hidden items-center gap-5 text-muted sm:flex">
+          <div className="hidden items-center gap-5 text-white sm:flex">
             <span>ضمان رسمي 36 شهراً</span>
             <span className="hidden h-3 w-px bg-line md:block" />
             <span className="hidden items-center gap-2 font-latin md:flex">
               كود الخصم
-              <span className="font-bold tracking-[0.14em] text-ink">PRO2026</span>
+              <span className="font-bold tracking-[0.14em] text-white">PRO2026</span>
             </span>
           </div>
         </div>
       </div>
 
-      <div className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-xl">
-        <div className="shell flex h-[76px] items-center gap-5">
+      <div className="sticky top-0 z-40 border-b border-line bg-surface">
+        <div className="shell flex min-h-[72px] items-center justify-between gap-2 md:gap-5">
           <BrandMark />
 
           <div className="hidden flex-1 justify-center md:flex">
-            <form className="relative w-full max-w-[420px]">
-              <SearchBar />
-            </form>
+            <div className="w-full max-w-[420px]"><SearchBar /></div>
           </div>
 
           <nav className="hidden items-center gap-7 xl:flex">
@@ -66,30 +64,30 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "relative py-2 text-[13px] font-bold transition-colors",
-                    isActive ? "text-brand" : "text-ink/65 hover:text-ink",
+                    isActive ? "text-ink" : "text-ink/65 hover:text-ink",
                   )}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute -bottom-0.5 inset-x-0 h-0.5 rounded-full bg-brand" />
+                    <span className="absolute -bottom-0.5 inset-x-0 h-0.5 rounded-full bg-ink" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <Link
               href="/wishlist"
               aria-label="قائمة المفضلة"
-              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink/60 transition-all hover:border-sale/30 hover:bg-sale/5 hover:text-sale"
+              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink/60 transition-all hover:border-ink/30 hover:bg-ink/5 hover:text-ink"
             >
               <FavouriteIcon size={19} />
             </Link>
             <Link
               href="/cart"
               aria-label="سلة المشتريات"
-              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink/60 transition-all hover:border-brand/30 hover:bg-brand-soft hover:text-brand"
+              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink/60 transition-all hover:border-ink/30 hover:bg-paper hover:text-ink"
             >
               <ShoppingBag01Icon size={19} />
             </Link>
@@ -98,14 +96,14 @@ export function Navbar() {
               {!user ? (
                 <Link
                   href="/login"
-                  className="liquid-glass-btn inline-flex h-10 items-center justify-center rounded-xl px-5 text-xs font-bold"
+                  className="action-primary inline-flex h-10 items-center justify-center rounded-xl px-5 text-xs font-bold"
                 >
                   تسجيل الدخول
                 </Link>
               ) : (
                 <Link
                   href="/account"
-                  className="inline-flex h-10 items-center gap-2.5 rounded-xl bg-ink px-3.5 text-xs font-bold text-white transition-colors hover:bg-brand"
+                  className="inline-flex h-10 items-center gap-2.5 rounded-xl bg-ink px-3.5 text-xs font-bold text-white transition-colors hover:bg-ink"
                 >
                   <span className="grid size-6 place-items-center rounded-lg bg-white/15">
                     <UserIcon size={14} />
@@ -120,7 +118,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
               aria-expanded={mobileMenuOpen}
-              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink lg:hidden"
+              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink xl:hidden"
             >
               {mobileMenuOpen ? <Cancel01Icon size={20} /> : <Menu01Icon size={20} />}
             </button>
@@ -129,7 +127,10 @@ export function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-b border-line bg-surface shadow-[0_20px_40px_rgba(16,22,30,0.08)] lg:hidden">
+        <div className="border-b border-line bg-surface xl:hidden">
+          <div className="shell py-3 md:hidden">
+            <SearchBar onNavigate={() => setMobileMenuOpen(false)} />
+          </div>
           <nav className="shell divide-y divide-line py-2">
             {links.map((link) => (
               <Link
@@ -162,7 +163,7 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between py-4 text-sm font-bold text-brand"
+                className="flex items-center justify-between py-4 text-sm font-bold text-ink"
               >
                 تسجيل الدخول
                 <ArrowRight01Icon size={16} className="rotate-180" />

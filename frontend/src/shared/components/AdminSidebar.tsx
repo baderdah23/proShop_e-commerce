@@ -30,25 +30,25 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 min-h-screen bg-surface border-e border-line flex flex-col justify-between shrink-0 select-none z-30">
+    <aside className="w-full lg:w-64 lg:min-h-screen bg-surface border-e border-line flex flex-col justify-between shrink-0 select-none z-30">
       <div>
         {/* Brand / Logo */}
-        <div className="p-6 flex items-center gap-3 border-b border-line">
-          <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white">
+        <div className="px-5 py-3 lg:p-6 flex items-center gap-3 border-b border-line">
+          <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-white">
             <Store01Icon size={22} className="text-white" />
           </div>
           <div>
             <h1 className="text-ink font-bold text-base tracking-tight">
               برو ستور
             </h1>
-            <span className="text-[11px] font-semibold text-muted bg-brand-soft px-2.5 py-0.5 rounded-full inline-block mt-0.5 border border-line">
+            <span className="text-[11px] font-semibold text-muted bg-paper px-2.5 py-0.5 rounded-full inline-block mt-0.5 border border-line">
               لوحة الإدارة
             </span>
           </div>
         </div>
 
         {/* Navigation Links */}
-        <nav className="p-4 space-y-1.5">
+        <nav className="flex gap-1 overflow-x-auto p-2 lg:block lg:space-y-1.5 lg:p-4">
           {navigationItems.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -60,14 +60,14 @@ export function AdminSidebar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm transition-all duration-200",
+                  "relative flex shrink-0 items-center gap-3.5 px-4 py-3 rounded-xl text-sm transition-all duration-200",
                   "before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-full before:content-['']",
                   isActive
-                    ? "bg-brand-soft text-ink font-bold before:bg-brand"
+                    ? "bg-paper text-ink font-bold before:bg-ink"
                     : "text-muted hover:bg-paper hover:text-ink font-medium before:bg-transparent",
                 )}
               >
-                <Icon size={20} className={isActive ? "text-brand" : "text-muted"} />
+                <Icon size={20} className={isActive ? "text-ink" : "text-muted"} />
                 <span>{item.name}</span>
               </Link>
             );
@@ -76,7 +76,7 @@ export function AdminSidebar() {
       </div>
 
       {/* Bottom Actions */}
-      <div className="p-4 border-t border-line space-y-1">
+      <div className="flex items-center border-t border-line px-3 lg:block lg:space-y-1 lg:p-4">
         <Link
           href="/"
           className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs text-muted hover:bg-paper hover:text-ink transition-colors"
@@ -86,9 +86,9 @@ export function AdminSidebar() {
         </Link>
         <button
           type="button"
-          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs text-sale hover:bg-sale/10 hover:text-sale transition-colors cursor-pointer"
+          className="flex items-center gap-3 lg:w-full px-4 py-2.5 rounded-xl text-xs text-ink hover:bg-ink/10 hover:text-ink transition-colors cursor-pointer"
         >
-          <Logout01Icon size={18} className="text-sale" />
+          <Logout01Icon size={18} className="text-ink" />
           <span>تسجيل خروج الأدمن</span>
         </button>
       </div>

@@ -21,20 +21,20 @@ export default function CheckoutPaymentPage({
     <Shell>
       <main className="shell flex-1 space-y-7 py-10 sm:py-14">
         <div>
-          <span className="eyebrow text-brand">SECURE PAYMENT / 02</span>
+          <span className="eyebrow text-ink">SECURE PAYMENT / 02</span>
           <h1 className="mt-2 text-[28px] font-black leading-tight tracking-[-0.03em] text-ink sm:text-[36px]">إتمام الدفع بالبطاقة</h1>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-          <section className="overflow-hidden rounded-[28px] border border-line bg-surface shadow-[0_10px_36px_rgba(10,11,10,0.06)]">
-            <div className="blueprint border-b border-line px-6 py-6 text-ink">
-              <span className="eyebrow flex items-center gap-2 text-brand">
-                <span className="size-1.5 rounded-full bg-signal" />
+          <section className="overflow-hidden rounded-xl border border-line bg-surface">
+            <div className="editorial-panel border-b border-line px-6 py-6 text-ink">
+              <span className="eyebrow flex items-center gap-2 text-ink">
+                <span className="size-1.5 rounded-full bg-ink" />
                 ORDER SUMMARY
               </span>
               <h2 className="mt-2 text-xl font-black tracking-tight text-ink">ملخص الطلب</h2>
               <div className="mt-2 text-[11px] text-muted">
-                رقم الطلب: <strong className="font-latin font-black text-ink underline decoration-signal decoration-2 underline-offset-4">{order.order_number}</strong>
+                رقم الطلب: <strong className="font-latin font-black text-ink underline decoration-ink decoration-2 underline-offset-4">{order.order_number}</strong>
               </div>
             </div>
             <div className="space-y-5 p-6">
@@ -66,7 +66,7 @@ export default function CheckoutPaymentPage({
                   <strong className="font-latin font-bold text-ink">{formatPrice(Number(order.subtotal))}</strong>
                 </div>
                 {Number(order.discount_amount) > 0 && (
-                  <div className="flex justify-between text-brand-deep">
+                  <div className="flex justify-between text-black">
                     <span>الخصم</span>
                     <strong className="font-latin font-bold">-{formatPrice(Number(order.discount_amount))}</strong>
                   </div>
@@ -77,7 +77,7 @@ export default function CheckoutPaymentPage({
                 </div>
                 <div className="flex items-end justify-between border-t border-line pt-4">
                   <span className="text-[13px] font-black text-ink">الإجمالي المستحق</span>
-                  <strong className="font-latin text-2xl font-black leading-none tracking-[-0.03em] text-brand-deep">{formatPrice(Number(order.total_amount))}</strong>
+                  <strong className="font-latin text-2xl font-black leading-none tracking-[-0.03em] text-black">{formatPrice(Number(order.total_amount))}</strong>
                 </div>
               </div>
             </div>
@@ -103,7 +103,7 @@ export default function CheckoutPaymentPage({
                   type="text"
                   placeholder="4242 •••• •••• 4242"
                   defaultValue="4242 4242 4242 4242"
-                  className="font-latin h-12 w-full rounded-xl border border-line bg-paper px-4 text-[13px] tracking-[0.06em] text-ink outline-none transition-colors placeholder:text-muted focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/10"
+                  className="font-latin h-12 w-full rounded-xl border border-line bg-paper px-4 text-[13px] tracking-[0.06em] text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
                 />
               </div>
 
@@ -116,7 +116,7 @@ export default function CheckoutPaymentPage({
                     type="text"
                     placeholder="MM/YY"
                     defaultValue="12/28"
-                    className="font-latin h-12 w-full rounded-xl border border-line bg-paper px-4 text-center text-[13px] tracking-[0.06em] text-ink outline-none transition-colors placeholder:text-muted focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/10"
+                    className="font-latin h-12 w-full rounded-xl border border-line bg-paper px-4 text-center text-[13px] tracking-[0.06em] text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
                   />
                 </div>
                 <div>
@@ -127,7 +127,7 @@ export default function CheckoutPaymentPage({
                     type="text"
                     placeholder="CVC"
                     defaultValue="123"
-                    className="font-latin h-12 w-full rounded-xl border border-line bg-paper px-4 text-center text-[13px] tracking-[0.06em] text-ink outline-none transition-colors placeholder:text-muted focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/10"
+                    className="font-latin h-12 w-full rounded-xl border border-line bg-paper px-4 text-center text-[13px] tracking-[0.06em] text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
                   />
                 </div>
               </div>
@@ -144,12 +144,12 @@ export default function CheckoutPaymentPage({
             </Button>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-              <Link href="/account" className="text-[12px] font-bold text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-deep">
+              <Link href="/account" className="text-[12px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">
                 العودة لحسابي
               </Link>
               <Link
                 href="/account"
-                className="text-[12px] font-bold text-sale underline decoration-sale/40 underline-offset-4 hover:text-sale/80"
+                className="text-[12px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-ink/80"
               >
                 إلغاء الطلب
               </Link>

@@ -25,7 +25,7 @@ export default async function CategoriesPage() {
       <main className="shell flex-1 py-12 sm:py-16">
         <header className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold text-ink">
-            <Folder01Icon size={14} className="text-brand" />
+            <Folder01Icon size={14} className="text-ink" />
             تصفح حسب الفئات والعتاد
           </div>
           <h1 className="mt-5 text-[30px] font-black leading-[1.15] tracking-[-0.03em] text-ink sm:text-[44px]">
@@ -35,10 +35,10 @@ export default async function CategoriesPage() {
             <span className="text-[13px] leading-6 text-muted">
               مسارات واضحة توصلك إلى العتاد المناسب لكل مهمة.
             </span>
-            <span className="flex items-center gap-2 font-latin text-[11px] font-bold tracking-[0.14em] text-brand">
+            <span className="flex items-center gap-2 font-latin text-[11px] font-bold tracking-[0.14em] text-ink">
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full bg-signal"
+                className="size-1.5 rounded-full bg-ink"
               />
               {String(categories.length).padStart(2, "0")} / CATEGORIES
             </span>
@@ -47,7 +47,7 @@ export default async function CategoriesPage() {
 
         {categories.length === 0 ? (
           <div className="mt-10 rounded-xl border border-line bg-surface px-6 py-16 text-center">
-            <span className="mx-auto mb-4 grid size-11 place-items-center rounded-xl bg-brand-soft text-brand">
+            <span className="mx-auto mb-4 grid size-11 place-items-center rounded-xl bg-paper text-ink">
               <Folder01Icon size={20} />
             </span>
             <p className="text-[14px] font-black text-ink">
@@ -64,32 +64,33 @@ export default async function CategoriesPage() {
                 <Link
                   key={category.category_id}
                   href={`/products?category=${category.category_id}`}
-                  className={`group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-[0_18px_40px_rgba(10,11,10,0.08)] ${
+                  className={`group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 ${
                     isFeature ? "col-span-2 row-span-2" : ""
                   } ${isWide ? "md:col-span-2" : ""}`}
                 >
                   <div className="absolute inset-0">
                     <img
                       src={category.image_url}
+                      loading="lazy"
                       alt={
                         category.category_name_ar ||
                         category.category_name_en ||
                         ""
                       }
-                      className="size-full object-cover opacity-50 grayscale transition-all duration-700 group-hover:scale-105 group-hover:opacity-60"
+                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/30" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent" />
                   </div>
 
                   <div className="relative flex items-start justify-between p-5">
-                    <span className="flex items-center gap-2 font-latin text-[11px] font-bold tracking-[0.18em] text-brand">
+                    <span className="flex items-center gap-2 font-latin text-[11px] font-bold tracking-[0.18em] text-ink">
                       <span
                         aria-hidden="true"
-                        className="size-1.5 rounded-full bg-signal"
+                        className="size-1.5 rounded-full bg-ink"
                       />
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="grid size-9 place-items-center rounded-lg border border-line bg-surface/90 text-ink transition-colors group-hover:border-signal group-hover:bg-signal group-hover:text-ink">
+                    <span className="grid size-9 place-items-center rounded-lg border border-line bg-surface/90 text-ink transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
                       <ArrowRight01Icon size={16} className="rotate-180" />
                     </span>
                   </div>
@@ -99,7 +100,7 @@ export default async function CategoriesPage() {
                       {category.category_name_en}
                     </span>
                     <h2
-                      className={`mt-2 font-black leading-[1.2] tracking-tight text-ink transition-colors group-hover:text-brand ${
+                      className={`mt-2 font-black leading-[1.2] tracking-tight text-ink transition-colors group-hover:text-ink ${
                         isFeature
                           ? "text-[24px] sm:text-[32px]"
                           : "text-[17px] sm:text-[20px]"
@@ -109,7 +110,7 @@ export default async function CategoriesPage() {
                     </h2>
                     <span
                       aria-hidden="true"
-                      className="mt-3 block h-0.5 w-8 rounded-full bg-signal"
+                      className="mt-3 block h-0.5 w-8 rounded-full bg-ink"
                     />
                     <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4 text-[11px] font-bold text-muted">
                       <span>استعراض المنتجات</span>

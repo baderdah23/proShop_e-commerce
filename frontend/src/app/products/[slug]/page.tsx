@@ -47,8 +47,8 @@ export default async function ProductDetailPage({
       <div className="flex min-h-screen flex-col bg-paper">
         <Navbar />
         <main className="flex flex-1 items-center justify-center px-4">
-          <div className="w-full max-w-md rounded-[24px] border border-line bg-surface px-6 py-14 text-center shadow-[0_6px_24px_rgba(10,11,10,0.05)]">
-            <span className="mx-auto mb-4 grid size-11 place-items-center rounded-2xl bg-brand-soft text-brand">
+          <div className="w-full max-w-md rounded-xl border border-line bg-surface px-6 py-14 text-center">
+            <span className="mx-auto mb-4 grid size-11 place-items-center rounded-2xl bg-paper text-ink">
               <ShoppingBag01Icon size={20} />
             </span>
             <p className="text-[15px] font-black text-ink">
@@ -76,7 +76,7 @@ export default async function ProductDetailPage({
           aria-label="مسار التنقل"
           className="mb-8 flex flex-wrap items-center gap-2 text-[12px] font-medium text-muted"
         >
-          <Link href="/" className="transition-colors hover:text-brand">
+          <Link href="/" className="transition-colors hover:text-ink">
             الرئيسية
           </Link>
           <span className="text-line" aria-hidden="true">
@@ -84,7 +84,7 @@ export default async function ProductDetailPage({
           </span>
           <Link
             href="/products"
-            className="transition-colors hover:text-brand"
+            className="transition-colors hover:text-ink"
           >
             المنتجات
           </Link>
@@ -93,7 +93,7 @@ export default async function ProductDetailPage({
           </span>
           <Link
             href={`/products?category=${product.category_id}`}
-            className="transition-colors hover:text-brand"
+            className="transition-colors hover:text-ink"
           >
             {product.category_name}
           </Link>
@@ -108,14 +108,14 @@ export default async function ProductDetailPage({
           </span>
         </nav>
 
-        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-line bg-surface p-6 shadow-[0_8px_30px_rgba(10,11,10,0.05)] sm:p-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <ProductGallery
               images={product.images ?? []}
               productName={product.name}
               badge={
                 product.discount_price ? (
-                  <span className="absolute start-4 top-4 rounded-xl bg-sale px-3.5 py-1.5 text-[11px] font-black text-white shadow-lg">
+                  <span className="absolute start-4 top-4 rounded-xl bg-ink px-3.5 py-1.5 text-[11px] font-black text-white shadow-lg">
                     خصم خاص
                   </span>
                 ) : undefined
@@ -124,7 +124,7 @@ export default async function ProductDetailPage({
 
             <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
               <div className="rounded-lg border border-line bg-paper p-3">
-                <Shield01Icon size={18} className="mx-auto mb-1.5 text-brand" />
+                <Shield01Icon size={18} className="mx-auto mb-1.5 text-ink" />
                 <span className="block text-[10px] font-bold leading-4 text-ink">
                   ضمان {product.warranty_months} شهراً
                 </span>
@@ -132,16 +132,16 @@ export default async function ProductDetailPage({
               <div className="rounded-lg border border-line bg-paper p-3">
                 <DeliveryTruck01Icon
                   size={18}
-                  className="mx-auto mb-1.5 text-brand"
+                  className="mx-auto mb-1.5 text-ink"
                 />
                 <span className="block text-[10px] font-bold leading-4 text-ink">
                   شحن فوري
                 </span>
               </div>
-              <div className="rounded-lg border border-line bg-brand-soft p-3">
+              <div className="rounded-lg border border-line bg-paper p-3">
                 <CheckmarkCircle01Icon
                   size={18}
-                  className="mx-auto mb-1.5 text-brand"
+                  className="mx-auto mb-1.5 text-ink"
                 />
                 <span className="block text-[10px] font-bold leading-4 text-ink">
                   أصلي 100%
@@ -153,15 +153,15 @@ export default async function ProductDetailPage({
           <div className="flex flex-col justify-between gap-8 lg:col-span-7">
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-brand-soft px-3 py-1 text-[11px] font-bold text-ink">
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-bold text-ink">
                   <span
                     aria-hidden="true"
-                    className="size-1.5 rounded-full bg-signal"
+                    className="size-1.5 rounded-full bg-ink"
                   />
                   {product.category_name}
                 </span>
                 <span className="text-[12px] text-muted">
-                  الماركة:{" "}
+                  الماركة:{""}
                   <strong className="font-bold text-ink">
                     {product.brand_name}
                   </strong>
@@ -176,8 +176,8 @@ export default async function ProductDetailPage({
               </h1>
 
               <div className="flex flex-wrap items-center gap-3 text-[12px]">
-                <div className="flex items-center text-brand">
-                  <StarIcon size={16} className="fill-brand text-brand" />
+                <div className="flex items-center text-ink">
+                  <StarIcon size={16} className="fill-ink text-ink" />
                   <span className="font-latin ms-1.5 text-[14px] font-black text-ink">
                     {product.rating_avg}
                   </span>
@@ -188,8 +188,8 @@ export default async function ProductDetailPage({
                 <span className="text-line" aria-hidden="true">
                   •
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-brand-soft px-2.5 py-1 font-bold text-ink">
-                  <CheckmarkCircle01Icon size={14} className="text-brand" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-2.5 py-1 font-bold text-ink">
+                  <CheckmarkCircle01Icon size={14} className="text-ink" />
                   <span>متوفر بالمخزون ({product.stock_quantity} قطعة)</span>
                 </span>
               </div>
@@ -197,7 +197,7 @@ export default async function ProductDetailPage({
               <div className="relative overflow-hidden rounded-xl border border-line bg-paper p-5 sm:p-6">
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-0.5 bg-signal"
+                  className="absolute inset-x-0 top-0 h-0.5 bg-ink"
                 />
                 <div className="flex flex-wrap items-baseline gap-4">
                   <span className="font-latin text-[32px] font-black tracking-tight text-ink sm:text-[42px]">
@@ -216,7 +216,7 @@ export default async function ProductDetailPage({
 
               <div>
                 <div className="mb-2.5 flex items-center gap-2 text-[12px] font-black text-muted">
-                  <span className="h-0.5 w-6 rounded-full bg-signal" />
+                  <span className="h-0.5 w-6 rounded-full bg-ink" />
                   نظرة عامة عن المنتج
                 </div>
                 <p className="text-[13px] leading-7 text-ink/75">
@@ -224,9 +224,9 @@ export default async function ProductDetailPage({
                 </p>
               </div>
 
-              <div className="rounded-xl border border-line bg-brand-soft p-5">
+              <div className="rounded-xl border border-line bg-paper p-5">
                 <h4 className="mb-2.5 flex items-center gap-2 text-[12px] font-black text-ink">
-                  <span className="size-1.5 rounded-full bg-signal" />
+                  <span className="size-1.5 rounded-full bg-ink" />
                   المواصفات الفنية المعتمدة
                 </h4>
                 <p className="text-[12px] leading-7 text-ink/80">
@@ -260,7 +260,7 @@ export default async function ProductDetailPage({
                   size="lg"
                   aria-label="إضافة إلى المفضلة"
                   title="إضافة إلى المفضلة"
-                  className="gap-2 px-4 cursor-pointer text-muted hover:text-brand"
+                  className="gap-2 px-4 cursor-pointer text-muted hover:text-ink"
                 >
                   <FavouriteIcon size={20} />
                 </Button>
@@ -278,12 +278,12 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
-        <section className="mt-12 rounded-2xl border border-line bg-surface p-6 shadow-[0_8px_30px_rgba(10,11,10,0.05)] sm:p-10">
+        <section className="mt-12 rounded-2xl border border-line bg-surface p-6 sm:p-10">
           <div className="flex flex-col gap-5 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="mb-2.5 flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-signal" />
-                <span className="eyebrow text-brand">REVIEWS / 02</span>
+                <span className="size-1.5 rounded-full bg-ink" />
+                <span className="eyebrow text-ink">REVIEWS / 02</span>
               </div>
               <h2 className="text-[22px] font-black leading-tight tracking-tight text-ink sm:text-[28px]">
                 تقييمات وآراء المشترين ({product.rating_count})
@@ -313,12 +313,12 @@ export default async function ProductDetailPage({
                       {rev.customer_name}
                     </span>
                   </div>
-                  <div className="flex items-center text-brand">
+                  <div className="flex items-center text-ink">
                     {Array.from({ length: rev.rating }).map((_, i) => (
                       <StarIcon
                         key={i}
                         size={14}
-                        className="fill-brand text-brand"
+                        className="fill-ink text-ink"
                       />
                     ))}
                   </div>
@@ -334,13 +334,11 @@ export default async function ProductDetailPage({
         {relatedProducts.length > 0 && (
           <section className="mt-16 space-y-8">
             <SectionHeading
-              index="03 /"
-              eyebrow="اقتراحات مماثلة"
               title="منتجات ذات صلة من نفس الفئة"
               action={{ label: "مشاهدة الكل", href: "/products" }}
             />
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {relatedProducts.slice(0, 4).map((p) => (
                 <ProductCard key={p.product_id} product={p} />
               ))}

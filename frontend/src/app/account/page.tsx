@@ -91,7 +91,7 @@ export default function AccountPage() {
     return (
       <Shell>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 py-24 text-muted">
-          <SpinerLoader className="size-8 border-brand" />
+          <SpinerLoader className="size-8 border-ink" />
           <span className="text-[13px] font-bold">
             جاري تحميل بيانات الحساب...
           </span>
@@ -104,8 +104,8 @@ export default function AccountPage() {
     <Shell>
       <main className="shell flex-1 space-y-7 py-10 sm:py-14">
         <div>
-          <span className="eyebrow flex items-center gap-2 text-brand">
-            <span className="size-1.5 rounded-full bg-signal" />
+          <span className="eyebrow flex items-center gap-2 text-ink">
+            <span className="size-1.5 rounded-full bg-ink" />
             ACCOUNT / OVERVIEW
           </span>
           <h1 className="mt-2 text-[28px] font-black leading-tight tracking-[-0.03em] text-ink sm:text-[36px]">حسابي</h1>
@@ -116,7 +116,7 @@ export default function AccountPage() {
 
         <section className="surface p-6 sm:p-8">
           <div className="mb-6 flex items-center gap-3 border-b border-line pb-5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand">
+            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
               <User02Icon size={18} />
             </span>
             <h2 className="text-lg font-black tracking-tight text-ink">المعلومات الشخصية</h2>
@@ -151,22 +151,22 @@ export default function AccountPage() {
             {addresses.map((address) => (
               <div
                 key={address.address_id}
-                className="space-y-3 rounded-2xl border border-line bg-paper p-4 transition-colors hover:border-brand/30 hover:bg-surface"
+                className="space-y-3 rounded-2xl border border-line bg-paper p-4 transition-colors hover:border-ink/30 hover:bg-surface"
               >
                 <div className="flex flex-wrap justify-between gap-3">
                   <div>
                     <strong className="text-[13px] font-black text-ink">{address.label}</strong>
                     {address.is_default && (
-                      <span className="ms-2 rounded-full bg-brand-soft px-2.5 py-1 text-[10px] font-bold text-brand-deep">
+                      <span className="ms-2 rounded-full bg-paper px-2.5 py-1 text-[10px] font-bold text-black">
                         الافتراضي
                       </span>
                     )}
                   </div>
                   <div className="flex gap-3 text-[12px] font-bold">
-                    <button type="button" className="text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-deep">
+                    <button type="button" className="text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">
                       تعديل
                     </button>
-                    <button type="button" className="text-sale underline decoration-sale/40 underline-offset-4 hover:text-sale/80">
+                    <button type="button" className="text-ink underline decoration-ink/40 underline-offset-4 hover:text-ink/80">
                       حذف
                     </button>
                   </div>
@@ -174,7 +174,7 @@ export default function AccountPage() {
                 <p className="text-[12px] leading-6 text-muted">
                   {address.full_name}، {address.phone}
                   <br />
-                  {address.country}، {address.city}، {address.street}،{" "}
+                  {address.country}، {address.city}، {address.street}،{""}
                   {address.building}
                 </p>
               </div>
@@ -185,9 +185,9 @@ export default function AccountPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Link
             href="/wishlist"
-            className="surface group flex min-h-28 flex-col justify-between p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_18px_40px_rgba(10,11,10,0.08)]"
+            className="surface group flex min-h-28 flex-col justify-between p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/30"
           >
-            <h2 className="flex items-center gap-3 text-lg font-black tracking-tight text-ink transition-colors group-hover:text-brand">
+            <h2 className="flex items-center gap-3 text-lg font-black tracking-tight text-ink transition-colors group-hover:text-ink">
               <FavouriteIcon size={18} /> المفضلة
             </h2>
           </Link>
@@ -198,13 +198,13 @@ export default function AccountPage() {
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
                 href="/forgot-password"
-                className="text-[12px] font-bold text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-deep"
+                className="text-[12px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black"
               >
                 تغيير كلمة المرور
               </Link>
               <button
                 onClick={handleLogout}
-                className="cursor-pointer text-[12px] font-bold text-sale underline decoration-sale/40 underline-offset-4 hover:text-sale/80"
+                className="cursor-pointer text-[12px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-ink/80"
               >
                 تسجيل خروج
               </button>
@@ -244,7 +244,7 @@ function Field({
       <input
         type={type}
         defaultValue={defaultValue}
-        className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/10"
+        className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
       />
     </label>
   );
@@ -263,7 +263,7 @@ function OrderTracking({ order }: { order: Order }) {
             {new Date(order.created_at).toLocaleDateString("ar")}
           </span>
         </div>
-        <span className="rounded-lg bg-brand-soft px-3 py-1 text-[11px] font-bold text-brand-deep">
+        <span className="rounded-lg bg-paper px-3 py-1 text-[11px] font-bold text-black">
           {order.status}
         </span>
         <div className="flex items-center gap-3">
@@ -272,7 +272,7 @@ function OrderTracking({ order }: { order: Order }) {
           </strong>
           <Link
             href={`/invoice/${order.order_id}`}
-            className="text-[12px] font-bold text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-deep"
+            className="text-[12px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black"
           >
             الفاتورة
           </Link>
@@ -282,7 +282,7 @@ function OrderTracking({ order }: { order: Order }) {
         {stages.map((stage, index) => (
           <div key={stage} className="text-center">
             <div
-              className={`mx-auto grid size-7 place-items-center rounded-full text-[10px] font-black ${index === currentStage ? "bg-signal text-ink" : index < currentStage ? "bg-ink text-white" : "bg-line text-muted"}`}
+              className={`mx-auto grid size-7 place-items-center rounded-full text-[10px] font-black ${index === currentStage ? "bg-ink text-white ring-2 ring-ink ring-offset-2" : index < currentStage ? "bg-ink text-white" : "bg-line text-muted"}`}
             >
               {index + 1}
             </div>

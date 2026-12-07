@@ -23,7 +23,7 @@ const categoryLinks = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-surface">
+    <footer className="store-footer mt-auto border-t border-line bg-surface text-ink">
       <div className="shell pt-16 pb-8 sm:pt-20">
         <div className="grid grid-cols-1 gap-12 border-b border-line pb-14 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -78,7 +78,7 @@ export function Footer() {
               />
               <button
                 type="button"
-                className="liquid-glass-btn grid size-9 shrink-0 place-items-center rounded-xl"
+                className="action-primary grid size-9 shrink-0 place-items-center rounded-xl"
                 aria-label="اشتراك في النشرة"
               >
                 <ArrowRight01Icon size={16} className="rotate-180" />

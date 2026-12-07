@@ -43,9 +43,9 @@ export function ProductGallery({
         <span className="font-latin absolute bottom-4 end-4 flex items-center gap-2 rounded-lg border border-line bg-surface/90 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-muted shadow-sm backdrop-blur-sm">
           <span
             aria-hidden="true"
-            className="size-1.5 rounded-full bg-signal"
+            className="size-1.5 rounded-full bg-ink"
           />
-          {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+          {String(selectedIndex + 1).padStart(2, "0")} /{""}
           {String(images.length).padStart(2, "0")}
         </span>
       </div>
@@ -68,7 +68,7 @@ export function ProductGallery({
               onClick={() => setSelectedIndex(index)}
               className={`relative aspect-square cursor-pointer overflow-hidden rounded-lg border-2 bg-paper transition-all duration-200 ${
                 isSelected
-                  ? "border-brand ring-1 ring-signal"
+                  ? "border-ink ring-1 ring-ink"
                   : "border-transparent hover:border-ink/30"
               }`}
             >

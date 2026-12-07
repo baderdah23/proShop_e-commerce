@@ -35,7 +35,7 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-surface p-4 rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-surface p-4 rounded-2xl border border-line flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search01Icon
             size={18}
@@ -44,7 +44,7 @@ export default function AdminProductsPage() {
           <input
             type="text"
             placeholder="ابحث بالاسم أو رمز SKU..."
-            className="w-full ps-10 pe-4 py-2.5 bg-paper border border-line rounded-xl text-xs text-ink placeholder:text-muted/70 focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
+            className="w-full ps-10 pe-4 py-2.5 bg-paper border border-line rounded-xl text-xs text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-all"
           />
         </div>
 
@@ -55,7 +55,7 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Products Table */}
-      <div className="bg-surface rounded-2xl border border-line shadow-[0_2px_10px_rgba(10,11,10,0.04)] overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-line overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
             <thead className="bg-paper border-b border-line text-muted font-semibold">
@@ -100,7 +100,7 @@ export default function AdminProductsPage() {
 
                   <td className="py-3.5 px-4">
                     <span className="font-medium text-ink">{product.category_name}</span>
-                    <span className="text-[11px] text-brand block">{product.brand_name}</span>
+                    <span className="text-[11px] text-ink block">{product.brand_name}</span>
                   </td>
 
                   <td className="py-3.5 px-4">
@@ -108,14 +108,14 @@ export default function AdminProductsPage() {
                       {formatPrice(product.discount_price || product.price)}
                     </div>
                     {product.discount_price < product.price && (
-                      <span className="text-[10px] font-semibold text-sale">خصم نشط</span>
+                      <span className="text-[10px] font-semibold text-ink">خصم نشط</span>
                     )}
                   </td>
 
                   <td className="py-3.5 px-4">
                     <span
                       className={`font-latin font-bold tabular-nums ${
-                        product.stock_quantity < 10 ? "text-sale" : "text-brand"
+                        product.stock_quantity < 10 ? "text-ink" : "text-ink"
                       }`}
                     >
                       {product.stock_quantity} قطعة
@@ -124,9 +124,9 @@ export default function AdminProductsPage() {
 
                   <td className="py-3.5 px-4">
                     {product.stock_quantity > 0 ? (
-                      <Badge variant="active" className="bg-brand-soft text-ink [&>span]:bg-brand">متوفر</Badge>
+                      <Badge variant="active" className="bg-paper text-ink ">متوفر</Badge>
                     ) : (
-                      <Badge variant="cancelled" className="bg-paper text-sale [&>span]:bg-sale">نفد المخزون</Badge>
+                      <Badge variant="cancelled" className="bg-paper text-ink ">نفد المخزون</Badge>
                     )}
                   </td>
 
@@ -134,21 +134,21 @@ export default function AdminProductsPage() {
                     <div className="flex items-center justify-end gap-1.5">
                       <Link
                         href={`/products/${encodeURIComponent(product.slug)}?id=${encodeURIComponent(product.product_id)}`}
-                        className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-brand hover:bg-brand-soft transition-colors"
+                        className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-ink hover:bg-paper transition-colors"
                         title="معاينة في المتجر"
                       >
                         <Store01Icon size={14} />
                       </Link>
                       <button
                         type="button"
-                        className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-brand hover:bg-brand-soft transition-colors"
+                        className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-ink hover:bg-paper transition-colors"
                         title="تعديل"
                       >
                         <Edit01Icon size={14} />
                       </button>
                       <button
                         type="button"
-                        className="grid size-8 place-items-center rounded-lg border border-sale/20 text-sale hover:bg-sale/10 transition-colors"
+                        className="grid size-8 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors"
                         title="حذف"
                       >
                         <Delete01Icon size={14} />

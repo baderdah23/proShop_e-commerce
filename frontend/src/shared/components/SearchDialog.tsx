@@ -11,17 +11,21 @@ export interface SearchDialogRef {
   focusLastItem: () => void;
 }
 
-export interface SearchDialogProps {
+export type SearchProduct = Pick<Product, "product_id" | "slug" | "name" | "image_url">;
+
+interface SearchDialogProps {
+  listId: string;
   isOpen: boolean;
   isLoading: boolean;
   error: string | null;
-  items: Product[];
+  items: SearchProduct[];
   onClose: () => void;
+  onNavigate?: () => void;
   onReturnFocusToInput?: () => void;
 }
 
 export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
-  ({ isOpen, isLoading, error, items, onClose, onReturnFocusToInput }, ref) => {
+  ({ listId, isOpen, isLoading, error, items, onClose, onNavigate, onReturnFocusToInput }, ref) => {
     const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const router = useRouter();
 
@@ -46,8 +50,9 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
     }
 
     const handleClick = (slug: string, id: string) => {
-      router.push(`/products/${slug}?id=${id}`);
+      router.push(`/products/${encodeURIComponent(slug)}?id=${encodeURIComponent(id)}`);
       onClose();
+      onNavigate?.();
     };
 
     const handleItemKeyDown = (
@@ -70,13 +75,14 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
         }
       } else if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        e.stopPropagation();
         onReturnFocusToInput?.();
+        onClose();
       }
     };
 
     return (
-      <div className="absolute top-full start-0 end-0 z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_rgba(16,22,30,0.16)]">
+      <div id={items.length === 0 ? listId : undefined} className="absolute top-full start-0 end-0 z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-surface">
         <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
           <span className="eyebrow text-muted">نتائج البحث</span>
           <button
@@ -91,14 +97,14 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
         </div>
 
         {isLoading && (
-          <div className="flex flex-col items-center justify-center gap-2 py-8 text-muted">
-            <SpinerLoader className="size-6 border-brand" />
+          <div role="status" className="flex flex-col items-center justify-center gap-2 py-8 text-muted">
+            <SpinerLoader className="size-6 border-ink" />
             <span className="text-xs font-medium">جاري البحث...</span>
           </div>
         )}
 
         {!isLoading && error && (
-          <div className="px-4 py-6 text-center text-xs font-semibold text-sale">
+          <div role="status" className="px-4 py-6 text-center text-xs font-semibold text-ink">
             {error}
           </div>
         )}
@@ -111,7 +117,7 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
 
         {!isLoading && !error && items.length > 0 && (
           <div
-            id="search-results-listbox"
+            id={listId}
             role="listbox"
             aria-label="نتائج البحث"
             className="max-h-[320px] divide-y divide-line overflow-y-auto"
@@ -127,13 +133,13 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
                 aria-selected={false}
                 onClick={() => handleClick(product.slug, product.product_id)}
                 onKeyDown={(e) => handleItemKeyDown(e, index)}
-                className="group flex w-full items-center gap-3 p-3 text-start transition-colors hover:bg-paper focus:bg-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-inset"
+                className="group flex w-full items-center gap-3 p-3 text-start transition-colors hover:bg-paper focus:bg-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-inset"
               >
                 <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-paper p-1">
                   {product.image_url ? (
                     <img
                       src={product.image_url}
-                      alt={product.name}
+                      alt=""
                       className="size-full object-contain"
                     />
                   ) : (
@@ -141,7 +147,7 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-bold text-ink transition-colors group-hover:text-brand group-focus:text-brand">
+                  <p className="truncate text-[13px] font-bold text-ink transition-colors group-hover:text-ink group-focus:text-ink">
                     {product.name}
                   </p>
                 </div>
