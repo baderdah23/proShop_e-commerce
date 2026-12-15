@@ -14,6 +14,7 @@ import { serverFetch } from "./server";
  *
  * @param path - Path appended to `BACKEND_URL` (e.g. `/products?limit=4`).
  * @param fallback - Value returned when the request fails.
+ * @param headers - Optional HTTP headers forwarded to the backend request.
  * @returns The parsed response, or `fallback` on any error.
  *
  * @example
@@ -26,13 +27,11 @@ import { serverFetch } from "./server";
 export async function fetchOrFallback<T>(
   path: string,
   fallback: T,
+  headers: HeadersInit = {},
 ): Promise<T> {
   try {
-    return await serverFetch<T>(path);
+    return await serverFetch<T>(path, { headers });
   } catch (error) {
-    // Next.js throws this digest when a no-store fetch blocks static
-    // prerendering — rethrow so the route is marked dynamic (ƒ) instead of
-    // being swallowed and logged as a real failure during the build.
     if (
       error instanceof Error &&
       "digest" in error &&

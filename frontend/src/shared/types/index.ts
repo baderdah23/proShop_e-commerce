@@ -113,13 +113,15 @@ export interface CartItem {
   total_item_price: number;
 }
 
-export interface WishlistItem {
+export interface Wishlist {
   wishlist_id: string;
-  user_id: string;
+  user_id?: string;
   product_id: string;
   added_at: string;
   product?: Product;
 }
+
+export type WishlistItem = Wishlist;
 
 export interface Address {
   address_id: string;

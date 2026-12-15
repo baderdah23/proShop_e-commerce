@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { Navbar } from "@/shared/components/Navbar";
 import { Footer } from "@/shared/components/Footer";
 import { Button } from "@/shared/components/Button";
@@ -7,20 +8,20 @@ import { ProductCard } from "@/features/products/components/ProductCard";
 import { ProductGallery } from "@/features/products/components/ProductGallery";
 import { AddReviewButton } from "@/features/products/components/AddReviewButton";
 import { formatPrice } from "@/shared/utils";
-import type { Product, Review } from "@/shared/types";
+import type { Product, Review, Wishlist } from "@/shared/types";
 import {
   StarIcon,
   Shield01Icon,
   DeliveryTruck01Icon,
   ShoppingBag01Icon,
   CheckmarkCircle01Icon,
-  FavouriteIcon,
 } from "hugeicons-react";
 import { fetchOrFallback } from "@/lib/api/fetch-or-fallback";
-
+import WishlistButton from "@/shared/components/WishlistButton";
 type ProductResponse = { success: boolean; product: Product };
 type ReviewsResponse = { success: boolean; data: Review[] };
 type ProductsListResponse = { success: boolean; products: Product[] };
+type WishlistsResponse = { success: boolean; data: Wishlist[] };
 
 export default async function ProductDetailPage({
   searchParams,
@@ -28,19 +29,24 @@ export default async function ProductDetailPage({
   searchParams: Promise<{ id?: string }>;
 }) {
   const { id: productId } = await searchParams;
+  const sessionToken = (await cookies()).get("token")?.value;
 
-  // المنتج والمراجعات مستقلتان — تُجلبان معاً. المنتجات المرتبطة تعتمد
-  // على category_id فلابد تنتظر اكتمال المنتج أولاً (طابور مائي لو عكّستها).
-  const [productRes, reviewsRes] = await Promise.all([
+  const [productRes, reviewsRes, wishlistsRes] = await Promise.all([
     fetchOrFallback<ProductResponse | null>(`products/${productId}`, null),
     fetchOrFallback<ReviewsResponse | null>(
       `reviews/product/${productId}`,
       null,
     ),
+    fetchOrFallback<WishlistsResponse | null>(
+      "wishlists",
+      null,
+      sessionToken ? { Cookie: `token=${sessionToken}` } : {},
+    ),
   ]);
 
   const product = productRes?.product;
   const reviews = reviewsRes?.data ?? [];
+  const wishlists = wishlistsRes?.data ?? [];
 
   if (!product) {
     return (
@@ -51,9 +57,7 @@ export default async function ProductDetailPage({
             <span className="mx-auto mb-4 grid size-11 place-items-center rounded-2xl bg-paper text-ink">
               <ShoppingBag01Icon size={20} />
             </span>
-            <p className="text-[15px] font-black text-ink">
-              لم نجد هذا المنتج
-            </p>
+            <p className="text-[15px] font-black text-ink">لم نجد هذا المنتج</p>
           </div>
         </main>
         <Footer />
@@ -82,10 +86,7 @@ export default async function ProductDetailPage({
           <span className="text-line" aria-hidden="true">
             /
           </span>
-          <Link
-            href="/products"
-            className="transition-colors hover:text-ink"
-          >
+          <Link href="/products" className="transition-colors hover:text-ink">
             المنتجات
           </Link>
           <span className="text-line" aria-hidden="true">
@@ -255,15 +256,12 @@ export default async function ProductDetailPage({
                   </button>
                 </div>
 
-                <Button
-                  variant="outline"
-                  size="lg"
-                  aria-label="إضافة إلى المفضلة"
-                  title="إضافة إلى المفضلة"
-                  className="gap-2 px-4 cursor-pointer text-muted hover:text-ink"
-                >
-                  <FavouriteIcon size={20} />
-                </Button>
+                <WishlistButton
+                  productId={productId}
+                  initialWishlisted={wishlists.some(
+                    (item) => item.product_id === productId,
+                  )}
+                />
 
                 <Button
                   variant="primary"

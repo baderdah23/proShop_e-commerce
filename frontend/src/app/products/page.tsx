@@ -22,9 +22,15 @@ export default async function ProductsPage({
   const sort = firstValue(params.sort) || "newest";
   const category = firstValue(params.category);
   const brand = firstValue(params.brand);
-  const query = new URLSearchParams({
-    limit: String(PAGE_SIZE), page: String(page), sort, search, category, brand,
-  });
+  const query = new URLSearchParams();
+
+  query.set("limit", String(PAGE_SIZE));
+  query.set("page", String(page));
+  query.set("sort", sort);
+
+  if (search) query.set("search", search);
+  if (category) query.set("category", category);
+  if (brand) query.set("brand", brand);
 
   const [productsRes, categoriesRes, brandsRes] = await Promise.all([
     getCatalogProducts(query).catch((error: unknown) => {
@@ -51,7 +57,13 @@ export default async function ProductsPage({
             <span className="eyebrow text-ink">Catalogue / 01</span>
           </div>
           <h1 className="text-[30px] font-black leading-[1.15] text-ink [overflow-wrap:anywhere] sm:text-[44px]">
-            {search ? <>نتائج البحث عن <bdi>«{search}»</bdi></> : "كافة المنتجات والعتاد"}
+            {search ? (
+              <>
+                نتائج البحث عن <bdi>«{search}»</bdi>
+              </>
+            ) : (
+              "كافة المنتجات والعتاد"
+            )}
           </h1>
           {productsRes && (
             <p className="mt-3 text-[13px] leading-6 text-muted">
@@ -63,7 +75,10 @@ export default async function ProductsPage({
         <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
           <aside className="lg:sticky lg:top-6 lg:h-fit">
             <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-5">
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-ink" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-0.5 bg-ink"
+              />
               <div className="flex items-center justify-between border-b border-line pb-4">
                 <span className="flex items-center gap-2.5 text-[13px] font-black text-ink">
                   <span className="grid size-8 place-items-center rounded-lg bg-ink text-white">
@@ -71,27 +86,45 @@ export default async function ProductsPage({
                   </span>
                   تصفية النتائج
                 </span>
-                <Link href="/products" className="text-[11px] font-bold text-muted hover:text-ink">
+                <Link
+                  href="/products"
+                  className="text-[11px] font-bold text-muted hover:text-ink"
+                >
                   إعادة ضبط
                 </Link>
               </div>
               <div className="mt-5 space-y-6">
                 <FilterList
-                  field="category" params={params} title="القسم"
+                  field="category"
+                  params={params}
+                  title="القسم"
                   items={categories.map((entry) => ({
                     id: entry.category_id,
-                    label: entry.category_name_ar || entry.category_name_en || entry.name_ar || entry.name_en || "",
+                    label:
+                      entry.category_name_ar ||
+                      entry.category_name_en ||
+                      entry.name_ar ||
+                      entry.name_en ||
+                      "",
                   }))}
                 />
                 <FilterList
-                  field="brand" params={params} title="العلامة التجارية"
-                  items={brands.map((entry) => ({ id: entry.brand_id, label: entry.name || "" }))}
+                  field="brand"
+                  params={params}
+                  title="العلامة التجارية"
+                  items={brands.map((entry) => ({
+                    id: entry.brand_id,
+                    label: entry.name || "",
+                  }))}
                 />
               </div>
             </div>
           </aside>
           <div className="min-w-0 space-y-6">
-            <form action="/products" className="grid gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+            <form
+              action="/products"
+              className="grid gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
+            >
               <input type="hidden" name="category" value={category} />
               <input type="hidden" name="brand" value={brand} />
               <div className="relative w-full sm:flex-1">
@@ -100,21 +133,28 @@ export default async function ProductsPage({
                   className="absolute start-3 top-1/2 -translate-y-1/2 text-muted"
                 />
                 <input
-                  type="search" name="search" defaultValue={search} aria-label="البحث في المنتجات"
+                  type="search"
+                  name="search"
+                  defaultValue={search}
+                  aria-label="البحث في المنتجات"
                   placeholder="ابحث باسم المنتج"
                   className="h-11 w-full rounded-xl border border-line bg-paper ps-9 pe-3 text-[12px] text-ink outline-none transition-all placeholder:text-muted/70 focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
                 />
               </div>
               <select
                 className="h-11 rounded-xl border border-line bg-paper px-3 text-[12px] font-bold text-ink outline-none transition-colors focus:border-ink focus:bg-surface"
-                name="sort" defaultValue={sort} aria-label="ترتيب المنتجات"
+                name="sort"
+                defaultValue={sort}
+                aria-label="ترتيب المنتجات"
               >
                 <option value="newest">الأحدث</option>
                 <option value="price_asc">السعر: من الأقل للأعلى</option>
                 <option value="price_desc">السعر: من الأعلى للأقل</option>
                 <option value="oldest">الأقدم</option>
               </select>
-              <button className="action-primary h-11 px-5 text-sm font-bold">تطبيق</button>
+              <button className="action-primary h-11 px-5 text-sm font-bold">
+                تطبيق
+              </button>
             </form>
             {products.length > 0 ? (
               <div className="grid grid-cols-2 gap-x-4 gap-y-7 xl:grid-cols-3">
@@ -128,7 +168,9 @@ export default async function ProductsPage({
                   <Search01Icon size={20} />
                 </span>
                 <p className="text-[14px] font-black text-ink">
-                  {productsRes ? "لم نجد منتجات مطابقة" : "تعذّر تحميل المنتجات. أعد المحاولة بعد قليل."}
+                  {productsRes
+                    ? "لم نجد منتجات مطابقة"
+                    : "تعذّر تحميل المنتجات. أعد المحاولة بعد قليل."}
                 </p>
               </div>
             )}
@@ -246,7 +288,10 @@ function Pagination({
 }
 
 function FilterList({
-  title, items, field, params,
+  title,
+  items,
+  field,
+  params,
 }: {
   title: string;
   items: { id: number; label: string }[];
@@ -256,14 +301,23 @@ function FilterList({
   const selected = firstValue(params[field]);
   return (
     <div>
-      <h2 className="mb-3 border-b border-line pb-2 text-sm font-bold">{title}</h2>
+      <h2 className="mb-3 border-b border-line pb-2 text-sm font-bold">
+        {title}
+      </h2>
       <div>
         {[{ id: "", label: "الكل" }, ...items].map(({ id, label }) => {
           const value = String(id);
           return (
-            <Link key={value} href={buildPageHref(1, { ...params, [field]: value })}
+            <Link
+              key={value}
+              href={buildPageHref(1, { ...params, [field]: value })}
               aria-current={value === selected ? "true" : undefined}
-              className={value === selected ? "block bg-ink px-3 py-2 text-sm text-white" : "block px-3 py-2 text-sm hover:bg-paper"}>
+              className={
+                value === selected
+                  ? "block bg-ink px-3 py-2 text-sm text-white"
+                  : "block px-3 py-2 text-sm hover:bg-paper"
+              }
+            >
               {label}
             </Link>
           );

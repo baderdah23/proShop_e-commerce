@@ -7,19 +7,19 @@
 <style>
   :root {
     --bg: #f8fafc; --card: #ffffff; --ink: #1a1d2a; --muted: #64748b;
-    --line: #e2e8f0; --blue: #2b7bd4; --green: #16a34a; --red: #dc2626;
-    --orange: #d97706; --code-bg: #0f172a; --code-ink: #e2e8f0;
+    --line: #e2e8f0; --blue: #2b7bd4; --green: #18704d; --red: #dc2626;
+    --orange: #985210; --code-bg: #0f172a; --code-ink: #e2e8f0;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; line-height: 1.7; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
-  header.hero { background: linear-gradient(135deg, #142b45, #2b70ba); color: #fff;
-                border-radius: 18px; padding: 34px 30px; margin-bottom: 26px; }
-  header.hero h1 { margin: 0 0 8px; font-size: 26px; }
-  header.hero p { margin: 4px 0; opacity: .95; }
+  .layout { display:grid; grid-template-columns: 264px minmax(0,1fr); max-width:1480px; margin:auto; }
+  .wrap { width:100%; max-width:1050px; margin-inline:auto; padding:32px clamp(16px,4vw,64px) 64px; min-width:0; }
+  .hero { background:#18494d; color:white; padding:clamp(20px,4vw,46px); border-radius:16px; }
+  .hero h1 { margin:0 0 14px; font-size:clamp(24px,3vw,38px); line-height:1.25; }
+  .hero p { margin:6px 0; color:#e4f4ef; }
   .ar { direction: rtl; text-align: right; font-family: Tahoma, "Noto Sans Arabic", "Segoe UI", sans-serif; }
-  h2.res { margin: 44px 0 6px; padding: 10px 16px; background: #142b45; color: #fff;
+  h2.res { margin: 44px 0 6px; padding: 10px 16px; background: #18494d; color: #fff;
            border-radius: 12px; font-size: 20px; scroll-margin-top: 16px; }
   h2.res .en { font-weight: 400; font-size: 15px; opacity: .85; }
   .res-intro { background: var(--card); border: 1px solid var(--line); border-radius: 0 0 12px 12px;
@@ -29,8 +29,8 @@
   .ep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
   .method { font-weight: 800; font-size: 12px; letter-spacing: .5px; color: #fff;
             padding: 3px 10px; border-radius: 7px; }
-  .GET { background: #16a34a; } .POST { background: #2563eb; }
-  .PATCH { background: #d97706; } .DELETE { background: #dc2626; }
+  .GET { background: #18704d; } .POST { background: #2563eb; }
+  .PUT { background:#6c42a2; } .PATCH { background: #985210; } .DELETE { background: #dc2626; }
   .path { font-family: Consolas, monospace; font-weight: 700; font-size: 15px; }
   .auth { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
   .auth.public { background: #dcfce7; color: #15803d; }
@@ -54,14 +54,26 @@
         overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 12.8px;
         line-height: 1.55; margin: 6px 0; direction: ltr; text-align: left; }
   .label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 10px 0 2px; }
-  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-         padding: 16px 20px; margin-bottom: 26px; }
-  .toc h2 { margin: 0 0 10px; font-size: 17px; }
-  .toc ul { columns: 2; list-style: none; padding: 0; margin: 0; font-size: 14px; }
-  .toc li { margin: 3px 0; }
-  .toc a { color: var(--blue); text-decoration: none; }
-  .toc a:hover { text-decoration: underline; }
-  .box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+  .topbar { position:sticky; top:0; z-index:5; height:68px; display:flex; align-items:center; gap:24px; padding:0 clamp(12px,3vw,48px); background:#fff; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; color:#133c40; font-size:20px; font-weight:750; text-decoration:none; white-space:nowrap; }
+  .brand b { background:#18494d; color:#bcf2df; padding:1px 9px 4px; border-radius:8px; }
+  .search { position:relative; width:min(520px,100%); min-width:0; }
+  .search input { width:100%; padding:10px 14px; background:#f3f8f7; border:1px solid #93aaa7; border-radius:9px; font:inherit; }
+  .results { position:absolute; top:calc(100% + 6px); inset-inline:0; max-height:65vh; overflow:auto; background:white; padding:12px; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 30px #123c4022; }
+  .results p { margin:0; font-size:14px; color:var(--muted); }
+  .results ul,.toc ul { list-style:none; padding:0; margin:0; }
+  .results a,.toc a { display:block; padding:6px 10px; text-decoration:none; color:#24535a; border-radius:6px; overflow-wrap:anywhere; }
+  .results a:hover,.toc a:hover,.toc a[aria-current] { background:#d7eee7; color:#103e34; }
+  .toc { position:sticky; top:68px; align-self:start; max-height:calc(100dvh - 68px); overflow:auto; padding:26px 14px; }
+  .toc h2 { margin:0 10px 12px; font-size:17px; }
+  .toc h2 span { font-size:14px; color:var(--muted); }
+  .toc li { font-size:14px; margin:2px 0; }
+  #menu { display:none; background:white; border:1px solid #93aaa7; border-radius:8px; padding:9px; font:inherit; }
+  :focus-visible { outline:3px solid #0b777c; outline-offset:2px; }
+  html { scroll-padding-top:84px; }
+  .body { overflow-x:auto; }
+  .path { overflow-wrap:anywhere; }
+  .box { background: #fff; border: 1px solid #b9d3cd; border-radius: 12px;
          padding: 14px 18px; margin: 18px 0; font-size: 14px; }
   .box.warn { background: #fffbeb; border-color: #fde68a; }
   .box h3 { margin: 0 0 6px; font-size: 15px; }
@@ -69,20 +81,61 @@
   code.inline { background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px;
                 padding: 1px 6px; font-family: Consolas, monospace; font-size: 13px; }
   footer { margin-top: 50px; text-align: center; color: var(--muted); font-size: 13px; }
-  @media (max-width: 640px) { .toc ul { columns: 1; } }
+  @media (max-width: 800px) {
+    .layout { display:block; }
+    .topbar { gap:8px; }
+    .brand { font-size:0; gap:0; }
+    .brand b { font-size:19px; }
+    .search { flex:1; }
+    .results { position:fixed; inset:64px 8px auto; }
+    .enhanced #menu { display:block; }
+    .toc { position:static; }
+    .enhanced .toc { display:none; position:fixed; top:68px; inset-inline-end:0; width:min(300px,100%); background:white; z-index:4; box-shadow:0 8px 24px #123c4033; }
+    .enhanced .toc.open { display:block; }
+    .wrap { padding-top:16px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="topbar">
+  <a class="brand" href="#overview"><b aria-hidden="true">/p</b> Pro-Store</a>
+  <div class="search" hidden>
+    <input id="query" type="search" dir="auto" autocomplete="off" aria-label="Search documentation · بحث في التوثيق" placeholder="Search documentation · بحث في التوثيق">
+    <div class="results" hidden><p role="status"></p><ul></ul></div>
+  </div>
+  <button id="menu" type="button" aria-controls="sections" aria-expanded="false">الفهرس</button>
+</div>
+<div class="layout">
+<nav class="toc" id="sections" aria-label="Documentation sections">
+  <h2>Contents <span lang="ar">الفهرس</span></h2>
+  <ul>
+    <li><a href="#overview">Overview · نظرة عامة</a></li>
+    <li><a href="#health">Health · صحة الخادم</a></li>
+    <li><a href="#auth">Auth · الحساب</a></li>
+    <li><a href="#categories">Categories · التصنيفات</a></li>
+    <li><a href="#subcategories">Sub-Categories · التصنيفات الفرعية</a></li>
+    <li><a href="#brands">Brands · الماركات</a></li>
+    <li><a href="#products">Products · المنتجات</a></li>
+    <li><a href="#users">Users · المستخدمون</a></li>
+    <li><a href="#reviews">Reviews · التقييمات</a></li>
+    <li><a href="#coupons">Coupons · الكوبونات</a></li>
+    <li><a href="#cart">Cart · السلة</a></li>
+    <li><a href="#orders">Orders · الطلبات</a></li>
+    <li><a href="#addresses">Addresses · العناوين</a></li>
+    <li><a href="#wishlist">Wishlist · المفضلة</a></li>
+    <li><a href="#payments">Payments · الدفع</a></li>
+  </ul>
+</nav>
+<main class="wrap">
 
-<header class="hero">
+<header class="hero" id="overview">
   <h1>Pro-Store API · توثيق الـ API</h1>
   <p class="ar" style="font-size:16px">هذه الصفحة هي الدليل الكامل لجميع نقاط الاتصال (Endpoints) في واجهة المتجر الخلفية. كل نقطة موثّقة بالعربية والإنجليزية مع أمثلة حقيقية على المدخلات والمخرجات.</p>
   <p style="font-size:15px; margin-top:10px">This page is the complete guide to every endpoint of the store backend. Each endpoint is documented in Arabic and English with real input &amp; output examples.</p>
 </header>
 
 <!-- ============ INTRO ============ -->
-<div class="box">
+<div id="base-url" class="box">
   <h3>🌍 عنوان الخادم / Base URL</h3>
   <p>كل المسارات تبدأ من جذر الخادم — <strong>بدون</strong> بادئة مثل <code class="inline">/api/v1</code>:</p>
   <p class="ar" dir="rtl">كل المسارات تبدأ من جذر الخادم مباشرة بدون أي بادئة.</p>
@@ -90,7 +143,7 @@
 https://YOUR-BACKEND-DOMAIN    ← على الاستضافة (Vercel مثلاً)</pre>
 </div>
 
-<div class="box">
+<div id="authentication" class="box">
   <h3>🔐 المصادقة / Authentication</h3>
   <p class="ar">التوثيق يتم عبر <strong>كوكي (Cookie)</strong> اسمها <code class="inline">token</code> تصدرها خوادم <code class="inline">/auth/login</code> و <code class="inline">/auth/signup</code>. هي httpOnly أي لا تُرى من جافاسكربت. عند إرسال أي طلب يحتاج تسجيل دخول، أرسل الكوكي مع الطلب تلقائياً (<code class="inline">credentials: 'include'</code> في المتصفح، أو <code class="inline">-b cookies.txt</code> في curl).</p>
   <p>Authentication uses a cookie named <code class="inline">token</code>, issued by <code class="inline">/auth/login</code> and <code class="inline">/auth/signup</code>. It is <strong>httpOnly</strong> (JavaScript cannot read it). Send it automatically with protected requests.</p>
@@ -105,7 +158,7 @@ curl -X POST http://localhost:8000/auth/login \
 curl http://localhost:8000/cart -b cookies.txt</pre>
 </div>
 
-<div class="box">
+<div id="responses" class="box">
   <h3>🧾 شكل الاستجابة القياسي / Standard Response Shape</h3>
   <table>
     <tr><th>الحالة / Case</th><th>الشكل / Shape</th></tr>
@@ -133,7 +186,7 @@ curl http://localhost:8000/cart -b cookies.txt</pre>
   </table>
 </div>
 
-<div class="box">
+<div id="pagination" class="box">
   <h3>📄 الترقيم / Pagination</h3>
   <p>بعض القوائم تدعم <code class="inline">?page=</code> (افتراضي 1) و <code class="inline">?limit=</code>. المنتجات ترجع أيضاً <code class="inline">"total"</code> (عدد الكلي) و <code class="inline">"page"</code>.</p>
   <p class="ar" dir="rtl">ملاحظة: عند رجوع قائمة <strong>فارغة</strong> من بعض واجهات التصنيفات/المنتجات قد يرجع 404 بدلاً من مصفوفة فارغة — هذا سلوك معروف في الواجهات المبنية بـ factory.</p>
@@ -141,31 +194,13 @@ curl http://localhost:8000/cart -b cookies.txt</pre>
 </div>
 
 <!-- ============ TOC ============ -->
-<nav class="toc">
-  <h2>📑 جدول المحتويات / Table of Contents</h2>
-  <ul>
-    <li><a href="#health">🧪 Health · صحة الخادم</a></li>
-    <li><a href="#auth">🔐 Auth · الحساب (8)</a></li>
-    <li><a href="#categories">📁 Categories · التصنيفات (5)</a></li>
-    <li><a href="#subcategories">📂 Sub-Categories · التصنيفات الفرعية (5)</a></li>
-    <li><a href="#brands">🏷️ Brands · الماركات (5)</a></li>
-    <li><a href="#products">📦 Products · المنتجات (5)</a></li>
-    <li><a href="#users">👥 Users · المستخدمون (5)</a></li>
-    <li><a href="#reviews">⭐ Reviews · التقييمات (6)</a></li>
-    <li><a href="#coupons">🎟️ Coupons · الكوبونات (4)</a></li>
-    <li><a href="#cart">🛒 Cart · السلة (7)</a></li>
-    <li><a href="#orders">🧾 Orders · الطلبات (5)</a></li>
-    <li><a href="#addresses">📍 Addresses · العناوين (4)</a></li>
-    <li><a href="#wishlist">💜 Wishlist · المفضلة (3)</a></li>
-    <li><a href="#payments">💳 Payments · الدفع (5)</a></li>
-  </ul>
-</nav>
+
 
 <!-- ============ HEALTH ============ -->
 <h2 class="res" id="health">🧪 Health <span class="en">· صحة الخادم</span></h2>
 <div class="res-intro">فحص سريع أن الخادم يعمل. / Quick check that the server is alive.</div>
 
-<section class="ep">
+<section class="ep" id="get-health">
   <div class="ep-head"><span class="method GET">GET</span><span class="path">/</span><span class="auth public">🔓 عام / Public</span></div>
   <div class="desc">
     <div class="ar">يعيد نصاً بسيطاً للتأكد أن الخادم شغّال.</div>
@@ -1347,7 +1382,7 @@ curl http://localhost:8000/cart -b cookies.txt</pre>
 </section>
 
 <!-- ============ NOTES ============ -->
-<div class="box warn" style="margin-top:40px">
+<div id="notes" class="box warn" style="margin-top:40px">
   <h3>📌 ملاحظات مهمة / Important Notes</h3>
   <ul>
     <li class="ar" dir="rtl">الكوكي <code class="inline">token</code> هو وسيلة التوثيق الوحيدة — لا يوجد دعم لـ Authorization Header.</li>
@@ -1364,6 +1399,89 @@ curl http://localhost:8000/cart -b cookies.txt</pre>
 
 
 <footer>Pro-Store API Docs · توثيق API برو ستور · Generated for the backend team</footer>
+</main>
 </div>
+<script>
+  const search = document.querySelector('.search');
+  const query = document.querySelector('#query');
+  const results = document.querySelector('.results');
+  const list = results.querySelector('ul');
+  const menu = document.querySelector('#menu');
+  const navigation = document.querySelector('.toc');
+  const links = [...navigation.querySelectorAll('a')];
+  const headings = links.map(link => document.querySelector(link.hash));
+  const normalize = value => value.toLowerCase().normalize('NFKD')
+    .replace(/\p{M}|ـ/gu, '').replace(/\s+/g, ' ').trim();
+
+  let resource = '';
+  const index = [...document.querySelectorAll('.hero, .box, .res, .ep')].map(element => {
+    const isEndpoint = element.classList.contains('ep');
+    if (element.classList.contains('res')) resource = element.textContent;
+    const title = isEndpoint
+      ? element.querySelector('.method').textContent + ' ' + element.querySelector('.path').textContent
+      : (element.querySelector('h1, h3') || element).textContent;
+    const content = isEndpoint ? resource + ' ' + title + ' ' : '';
+    return { id: element.id, title, terms: normalize(content + element.textContent) };
+  });
+
+  function showResults() {
+    const term = normalize(query.value);
+    results.hidden = !term;
+    list.replaceChildren();
+    if (!term) return;
+    const words = term.split(' ');
+    const matches = index.filter(entry => words.every(word => entry.terms.includes(word)));
+    results.querySelector('[role="status"]').textContent = matches.length
+      ? matches.length + ' results · نتائج البحث'
+      : 'لا توجد نتائج. جرّب اسم مورد أو مسارًا. / Try a resource or path.';
+    for (const match of matches) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + match.id;
+      link.textContent = match.title;
+      item.append(link);
+      list.append(item);
+    }
+  }
+
+  function setMenu(open) {
+    navigation.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+
+  menu.addEventListener('click', () => setMenu(!navigation.classList.contains('open')));
+  query.addEventListener('input', showResults);
+  query.addEventListener('focus', showResults);
+  search.addEventListener('focusout', event => {
+    if (!search.contains(event.relatedTarget)) results.hidden = true;
+  });
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) {
+      const target = document.querySelector(anchor.hash);
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+    if (anchor || !search.contains(event.target)) results.hidden = true;
+    if (anchor || (!navigation.contains(event.target) && !menu.contains(event.target))) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (!results.hidden) { query.focus(); results.hidden = true; }
+    if (navigation.classList.contains('open')) { setMenu(false); menu.focus(); }
+  });
+
+  function markCurrentSection() {
+    const current = headings.findLast(heading => heading.getBoundingClientRect().top <= 110) || headings[0];
+    for (const link of links) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  document.documentElement.classList.add('enhanced');
+  search.hidden = false;
+  markCurrentSection();
+  window.addEventListener('scroll', markCurrentSection, { passive: true });
+</script>
 </body>
 </html>
