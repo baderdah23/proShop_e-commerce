@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProStore | مقارنة تصاميم الصفحة الرئيسية</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #eef0f4; color: #151c2d; font: 16px/1.55 "Segoe UI", Tahoma, sans-serif }
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: white; padding: 20px 2.5vw; border-bottom: 1px solid #dce0e7 }
+    h1, h2, p { margin: 0 }
+    h1 { font-size: 21px }
+    h1 bdi { margin-inline-end: 10px; font: 800 24px Arial; letter-spacing: -.8px }
+    h2 { font-size: 21px }
+    p { font-size: 15px; color: #48546c }
+    fieldset { padding: 4px; margin: 0; display: flex; border: 0; background: #eef0f4; border-radius: 10px; min-width: 0 }
+    label { position: relative; display: grid; place-items: center; padding: 9px 14px; cursor: pointer; border-radius: 7px; font-weight: 600; font-size: 14px }
+    input { position: absolute; opacity: 0; width: 1px }
+    label:has(:checked) { background: #15213a; color: white }
+    label:has(:focus-visible), a:focus-visible { outline: 3px solid #205ffe; outline-offset: 2px }
+    main { display: flex; justify-content: center; align-items: flex-start; gap: 1.5vw; padding: 26px 2.5vw }
+    section { flex: 1; min-width: 0; max-width: 1440px; display: grid; gap: 14px }
+    section div { padding-inline: 3px }
+    a { display: block; cursor: zoom-in }
+    img { display: block; width: 100%; border-radius: 9px; box-shadow: 0 6px 20px #1b243514 }
+    .phone, body:has(#mobile:checked) .desktop { display: none }
+    body:has(#mobile:checked) .phone { display: block }
+    body:has(#mobile:checked) section { max-width: 390px }
+    body:has(#market:checked) section:not(.market),
+    body:has(#studio:checked) section:not(.studio),
+    body:has(#arena:checked) section:not(.arena) { display: none }
+    @media (max-width: 940px) {
+      main { flex-direction: column; align-items: center; gap: 36px }
+      section { width: 100% }
+      header { padding: 14px 3vw; gap: 10px }
+      h1 { font-size: 18px }
+      label { padding-inline: 9px }
+    }
+    @media (max-width: 600px) {
+      fieldset { width: 100% }
+      label { flex: 1 auto; padding-inline: 4px; font-size: 13px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1><bdi>ProStore</bdi> تصاميم الصفحة الرئيسية</h1>
+      <p>اضغط على أي صورة لفتحها بحجمها الأصلي.</p>
+    </div>
+    <fieldset aria-label="التصميم المعروض">
+      <label><input type="radio" name="design" checked>الكل</label>
+      <label><input type="radio" name="design" id="market">١ · سوق العروض</label>
+      <label><input type="radio" name="design" id="studio">٢ · واجهة المنتجات</label>
+      <label><input type="radio" name="design" id="arena">٣ · متجر الألعاب</label>
+    </fieldset>
+    <fieldset aria-label="مقاس الشاشة">
+      <label><input type="radio" name="device" checked>كمبيوتر</label>
+      <label><input type="radio" name="device" id="mobile">موبايل</label>
+    </fieldset>
+  </header>
+  <main>
+    <section class="market">
+      <div>
+        <h2>١ · سوق العروض</h2>
+        <p>بحث واسع وثلاثة عروض في أول شاشة، ثم أسعار سهلة المقارنة.</p>
+      </div>
+      <a class="desktop" href="market.jpg"><img src="market.jpg" alt="تصميم سوق العروض على الكمبيوتر"></a>
+      <a class="phone" href="market-mobile.jpg"><img src="market-mobile.jpg" alt="تصميم سوق العروض على الموبايل"></a>
+    </section>
+    <section class="studio">
+      <div>
+        <h2>٢ · واجهة المنتجات</h2>
+        <p>أقسام مصوّرة ومنتج رئيسي يمكن إضافته للسلة مباشرة.</p>
+      </div>
+      <a class="desktop" href="studio.jpg"><img src="studio.jpg" alt="تصميم واجهة المنتجات على الكمبيوتر"></a>
+      <a class="phone" href="studio-mobile.jpg"><img src="studio-mobile.jpg" alt="تصميم واجهة المنتجات على الموبايل"></a>
+    </section>
+    <section class="arena">
+      <div>
+        <h2>٣ · متجر الألعاب</h2>
+        <p>مواصفات الشاشة وسعرها أولًا، ثم القطع التي تكمّل التجميعة.</p>
+      </div>
+      <a class="desktop" href="arena.jpg"><img src="arena.jpg" alt="تصميم متجر الألعاب على الكمبيوتر"></a>
+      <a class="phone" href="arena-mobile.jpg"><img src="arena-mobile.jpg" alt="تصميم متجر الألعاب على الموبايل"></a>
+    </section>
+  </main>
+</body>
+</html>
