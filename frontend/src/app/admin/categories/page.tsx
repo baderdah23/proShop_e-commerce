@@ -11,7 +11,7 @@ export default function AdminCategoriesBrandsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">الفئات والماركات</h2>
+        <h2 className="text-[26px] font-bold leading-snug text-ink">الفئات والماركات</h2>
         <p className="mt-1 text-sm text-muted">
           إدارة تصنيفات المنتجات والشركات المصنعة
         </p>
@@ -21,10 +21,10 @@ export default function AdminCategoriesBrandsPage() {
         {/* Categories Section */}
         <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-line">
-            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
+            <span className="grid size-9 place-items-center rounded-full bg-peach text-ink">
               <Folder01Icon size={20} />
             </span>
-            <h3 className="font-black text-base text-ink">فئات المنتجات (Categories)</h3>
+            <h3 className="font-black text-base text-ink">فئات المنتجات</h3>
           </div>
 
           <form className="space-y-3 p-4 bg-paper rounded-xl border border-line">
@@ -70,7 +70,7 @@ export default function AdminCategoriesBrandsPage() {
         {/* Brands Section */}
         <div className="bg-surface p-6 rounded-2xl border border-line space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-line">
-            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
+            <span className="grid size-9 place-items-center rounded-full bg-peach text-ink">
               <Tag01Icon size={20} />
             </span>
             <h3 className="font-black text-base text-ink">الماركات والشركات (Brands)</h3>

@@ -8,17 +8,15 @@ export default function AdminOrdersPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">إدارة الطلبات والمبيعات</h2>
+          <h2 className="text-[26px] font-bold leading-snug text-ink">إدارة الطلبات والمبيعات</h2>
           <p className="mt-1 text-sm text-muted">
             متابعة حالة شحن وتوصيل الطلبات وتحديثها في قاعدة البيانات
           </p>
         </div>
       </div>
 
-      {/* Filter Tabs */}
       <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
         {[
           { label: "كافة الطلبات", active: true },
@@ -42,7 +40,6 @@ export default function AdminOrdersPage() {
         ))}
       </div>
 
-      {/* Orders Table */}
       <div className="bg-surface rounded-2xl border border-line overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
@@ -59,72 +56,78 @@ export default function AdminOrdersPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {orders.map((order) => (
-                <tr key={order.order_id} className="hover:bg-paper/70 transition-colors">
-                  <td className="py-4 px-4 font-latin font-bold text-ink">
-                    {order.order_number}
-                  </td>
-
-                  <td className="py-4 px-4">
-                    <div className="font-bold text-ink">{order.customer_name}</div>
-                    <div className="text-[11px] text-muted">{order.customer_email}</div>
-                  </td>
-
-                  <td className="py-4 px-4">
-                    <span className="font-semibold tabular-nums text-ink">
-                      {order.items?.length || 1} منتجات
-                    </span>
-                    <span className="text-[11px] text-muted block truncate max-w-xs">
-                      {order.items?.[0]?.product_name}
-                    </span>
-                  </td>
-
-                  <td className="py-4 px-4 font-extrabold tabular-nums text-ink">
-                    {formatPrice(order.total_amount)}
-                  </td>
-
-                  <td className="py-4 px-4">
-                    {order.status === "delivered" && <Badge variant="active" className="bg-paper text-ink ">تم التوصيل</Badge>}
-                    {order.status === "processing" && <Badge variant="completed" className="bg-paper text-ink ">قيد التجهيز</Badge>}
-                    {order.status === "pending" && <Badge variant="pending" className="bg-paper text-ink ">في الانتظار</Badge>}
-                    {order.status === "shipped" && <Badge variant="completed" className="bg-paper text-ink ">تم الشحن</Badge>}
-                    {order.status === "cancelled" && <Badge variant="cancelled" className="bg-paper text-ink ">ملغي</Badge>}
-                  </td>
-
-                  <td className="py-4 px-4 text-muted">
-                    {formatDate(order.created_at)}
-                  </td>
-
-                  <td className="py-4 px-4 text-end">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        type="button"
-                        className="px-2 py-1 rounded-lg border border-line text-[11px] text-muted hover:bg-paper hover:text-ink transition-colors"
-                        title="قيد التجهيز"
-                      >
-                        تجهيز
-                      </button>
-                      <button
-                        type="button"
-                        className="px-2 py-1 rounded-lg bg-paper text-ink text-[11px] font-semibold hover:bg-ink hover:text-white transition-colors"
-                        title="تم الشحن"
-                      >
-                        شحن
-                      </button>
-                      <button
-                        type="button"
-                        className="px-2 py-1 rounded-lg bg-paper text-ink text-[11px] font-semibold hover:bg-ink hover:text-white transition-colors"
-                        title="تم التوصيل"
-                      >
-                        توصيل
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                <OrderRow key={order.order_id} order={order} />
               ))}
             </tbody>
           </table>
         </div>
       </div>
     </div>
+  );
+}
+
+function OrderRow({ order }: { order: (typeof STATIC_ORDERS)[number] }) {
+  return (
+    <tr className="hover:bg-paper/70 transition-colors">
+      <td className="py-4 px-4 font-latin font-bold text-ink">
+        {order.order_number}
+      </td>
+
+      <td className="py-4 px-4">
+        <div className="font-bold text-ink">{order.customer_name}</div>
+        <div className="text-[11px] text-muted">{order.customer_email}</div>
+      </td>
+
+      <td className="py-4 px-4">
+        <span className="font-semibold tabular-nums text-ink">
+          {order.items?.length || 1} منتجات
+        </span>
+        <span className="text-[11px] text-muted block truncate max-w-xs">
+          {order.items?.[0]?.product_name}
+        </span>
+      </td>
+
+      <td className="py-4 px-4 font-extrabold tabular-nums text-ink">
+        {formatPrice(order.total_amount)}
+      </td>
+
+      <td className="py-4 px-4">
+        {order.status === "delivered" && <Badge variant="active">تم التوصيل</Badge>}
+        {order.status === "processing" && <Badge variant="completed">قيد التجهيز</Badge>}
+        {order.status === "pending" && <Badge variant="pending">في الانتظار</Badge>}
+        {order.status === "shipped" && <Badge variant="completed">تم الشحن</Badge>}
+        {order.status === "cancelled" && <Badge variant="cancelled">ملغي</Badge>}
+      </td>
+
+      <td className="py-4 px-4 text-muted">
+        {formatDate(order.created_at)}
+      </td>
+
+      <td className="py-4 px-4 text-end">
+        <div className="flex items-center justify-end gap-1.5">
+          <button
+            type="button"
+            className="px-2 py-1 rounded-lg border border-line text-[11px] text-muted hover:bg-paper hover:text-ink transition-colors"
+            title="قيد التجهيز"
+          >
+            تجهيز
+          </button>
+          <button
+            type="button"
+            className="px-2 py-1 rounded-lg bg-paper text-ink text-[11px] font-semibold hover:bg-ink hover:text-white transition-colors"
+            title="تم الشحن"
+          >
+            شحن
+          </button>
+          <button
+            type="button"
+            className="px-2 py-1 rounded-lg bg-paper text-ink text-[11px] font-semibold hover:bg-ink hover:text-white transition-colors"
+            title="تم التوصيل"
+          >
+            توصيل
+          </button>
+        </div>
+      </td>
+    </tr>
   );
 }

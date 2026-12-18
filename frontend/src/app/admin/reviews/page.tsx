@@ -9,9 +9,9 @@ export default function AdminReviewsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">مراجعة التقييمات والآراء</h2>
+        <h2 className="text-[26px] font-bold leading-snug text-ink">مراجعة التقييمات والآراء</h2>
         <p className="mt-1 text-sm text-muted">
-          التحكم بتقييمات العملاء وحذف التعليقات غير اللائقة المتطابقة مع موديل reviews
+          راجع آراء العملاء والتعليقات على المنتجات.
         </p>
       </div>
 
@@ -24,7 +24,7 @@ export default function AdminReviewsPage() {
                   <span className="font-bold text-sm text-ink">{rev.customer_name}</span>
                   <div className="flex items-center text-ink">
                     {Array.from({ length: rev.rating }).map((_, i) => (
-                      <StarIcon key={i} size={14} className="fill-ink" />
+                      <StarIcon key={i} size={14} className="fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                   <span className="font-latin text-xs text-muted">{formatDate(rev.review_date)}</span>

@@ -1,3 +1,4 @@
+import { ProductPhoto } from "@/shared/components/ProductPhoto";
 import React from "react";
 import Link from "next/link";
 import {
@@ -17,10 +18,9 @@ export default function AdminProductsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">إدارة المنتجات</h2>
+          <h2 className="text-[26px] font-bold leading-snug text-ink">إدارة المنتجات</h2>
           <p className="mt-1 text-sm text-muted">
             عرض وتعديل وحذف منتجات المتجر والمخزون
           </p>
@@ -34,7 +34,6 @@ export default function AdminProductsPage() {
         </Link>
       </div>
 
-      {/* Filter and Search Bar */}
       <div className="bg-surface p-4 rounded-2xl border border-line flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search01Icon
@@ -44,7 +43,7 @@ export default function AdminProductsPage() {
           <input
             type="text"
             placeholder="ابحث بالاسم أو رمز SKU..."
-            className="w-full ps-10 pe-4 py-2.5 bg-paper border border-line rounded-xl text-xs text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-all"
+            className="w-full ps-10 pe-4 py-2.5 bg-paper border border-line rounded-full text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-all"
           />
         </div>
 
@@ -54,7 +53,6 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      {/* Products Table */}
       <div className="bg-surface rounded-2xl border border-line overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
@@ -71,96 +69,92 @@ export default function AdminProductsPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {products.map((product) => (
-                <tr key={product.product_id} className="hover:bg-paper/70 transition-colors">
-                  <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-3">
-                      <div className="size-10 rounded-xl overflow-hidden bg-paper shrink-0 border border-line">
-                        {product.image_url ? (
-                          <img
-                            src={product.image_url}
-                            alt={product.name}
-                            className="size-full object-cover"
-                          />
-                        ) : (
-                          <div className="size-full flex items-center justify-center text-[10px] text-muted">
-                            صورة
-                          </div>
-                        )}
-                      </div>
-                      <div className="max-w-xs">
-                        <p className="font-bold text-ink line-clamp-1">{product.name}</p>
-                        <p className="font-latin text-[11px] text-muted">{product.slug}</p>
-                      </div>
-                    </div>
-                  </td>
-
-                  <td className="py-3.5 px-4 font-latin font-medium text-muted">
-                    {product.sku}
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <span className="font-medium text-ink">{product.category_name}</span>
-                    <span className="text-[11px] text-ink block">{product.brand_name}</span>
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <div className="font-black tabular-nums text-ink">
-                      {formatPrice(product.discount_price || product.price)}
-                    </div>
-                    {product.discount_price < product.price && (
-                      <span className="text-[10px] font-semibold text-ink">خصم نشط</span>
-                    )}
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <span
-                      className={`font-latin font-bold tabular-nums ${
-                        product.stock_quantity < 10 ? "text-ink" : "text-ink"
-                      }`}
-                    >
-                      {product.stock_quantity} قطعة
-                    </span>
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    {product.stock_quantity > 0 ? (
-                      <Badge variant="active" className="bg-paper text-ink ">متوفر</Badge>
-                    ) : (
-                      <Badge variant="cancelled" className="bg-paper text-ink ">نفد المخزون</Badge>
-                    )}
-                  </td>
-
-                  <td className="py-3.5 px-4 text-end">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <Link
-                        href={`/products/${encodeURIComponent(product.slug)}?id=${encodeURIComponent(product.product_id)}`}
-                        className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-ink hover:bg-paper transition-colors"
-                        title="معاينة في المتجر"
-                      >
-                        <Store01Icon size={14} />
-                      </Link>
-                      <button
-                        type="button"
-                        className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-ink hover:bg-paper transition-colors"
-                        title="تعديل"
-                      >
-                        <Edit01Icon size={14} />
-                      </button>
-                      <button
-                        type="button"
-                        className="grid size-8 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors"
-                        title="حذف"
-                      >
-                        <Delete01Icon size={14} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                <ProductRow key={product.product_id} product={product} />
               ))}
             </tbody>
           </table>
         </div>
       </div>
     </div>
+  );
+}
+
+function ProductRow({ product }: { product: (typeof STATIC_PRODUCTS)[number] }) {
+  return (
+    <tr className="hover:bg-paper/70 transition-colors">
+      <td className="py-3.5 px-4">
+        <div className="flex items-center gap-3">
+          <div className="size-14 rounded-lg overflow-hidden bg-paper shrink-0 border border-line">
+            <ProductPhoto slug={product.slug} src={product.image_url} className="p-1" />
+          </div>
+          <div className="max-w-xs">
+            <p className="font-bold text-ink line-clamp-1">{product.name}</p>
+            <p className="font-latin text-[11px] text-muted">{product.slug}</p>
+          </div>
+        </div>
+      </td>
+
+      <td className="py-3.5 px-4 font-latin font-medium text-muted">
+        {product.sku}
+      </td>
+
+      <td className="py-3.5 px-4">
+        <span className="font-medium text-ink">{product.category_name}</span>
+        <span className="text-[11px] text-ink block">{product.brand_name}</span>
+      </td>
+
+      <td className="py-3.5 px-4">
+        <div className="font-black tabular-nums text-ink">
+          {formatPrice(product.discount_price || product.price)}
+        </div>
+        {product.discount_price < product.price && (
+          <span className="text-[10px] font-semibold text-ink">خصم نشط</span>
+        )}
+      </td>
+
+      <td className="py-3.5 px-4">
+        <span
+          className={`font-latin font-bold tabular-nums ${
+            product.stock_quantity < 10 ? "text-ink" : "text-ink"
+          }`}
+        >
+          {product.stock_quantity} قطعة
+        </span>
+      </td>
+
+      <td className="py-3.5 px-4">
+        {product.stock_quantity > 0 ? (
+          <Badge variant="active">متوفر</Badge>
+        ) : (
+          <Badge variant="cancelled">نفد المخزون</Badge>
+        )}
+      </td>
+
+      <td className="py-3.5 px-4 text-end">
+        <div className="flex items-center justify-end gap-1.5">
+          <Link
+            href={`/products/${encodeURIComponent(product.slug)}?id=${encodeURIComponent(product.product_id)}`}
+            className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-ink hover:bg-paper transition-colors"
+            title="معاينة في المتجر"
+          >
+            <Store01Icon size={14} />
+          </Link>
+          <button
+            type="button"
+            className="grid size-8 place-items-center rounded-lg border border-line text-muted hover:text-ink hover:bg-paper transition-colors"
+            title="تعديل"
+          >
+            <Edit01Icon size={14} />
+          </button>
+          <button
+            type="button"
+            className="grid size-8 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors"
+            title="حذف"
+          >
+            <Delete01Icon size={14} />
+          </button>
+        </div>
+      </td>
+    </tr>
   );
 }

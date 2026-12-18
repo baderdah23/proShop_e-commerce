@@ -32,7 +32,7 @@ export default function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">إدارة العملاء والمستخدمين</h2>
+        <h2 className="text-[26px] font-bold leading-snug text-ink">إدارة العملاء والمستخدمين</h2>
         <p className="mt-1 text-sm text-muted">
           عرض قائمة المستخدمين المسجلين، أدوارهم ومشترياتهم
         </p>
@@ -54,49 +54,55 @@ export default function AdminCustomersPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {customers.map((c) => (
-                <tr key={c.id} className="hover:bg-paper/70 transition-colors">
-                  <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-3">
-                      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-paper text-ink font-bold">
-                        {c.name.charAt(0)}
-                      </div>
-                      <div>
-                        <p className="font-bold text-ink">{c.name}</p>
-                        <p className="text-[11px] text-muted">{c.email}</p>
-                      </div>
-                    </div>
-                  </td>
-
-                  <td className="py-3.5 px-4 font-latin text-muted tabular-nums" dir="ltr">
-                    {c.phone}
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    {c.role === "admin" ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-black bg-paper px-2 py-0.5 rounded-md">
-                        <Shield01Icon size={12} />
-                        <span>مدير (Admin)</span>
-                      </span>
-                    ) : (
-                      <span className="text-[11px] text-muted">عميل عادي</span>
-                    )}
-                  </td>
-
-                  <td className="py-3.5 px-4 font-latin font-semibold tabular-nums text-ink">{c.ordersCount} طلبات</td>
-
-                  <td className="py-3.5 px-4 font-latin font-bold tabular-nums text-ink">${c.totalSpent}</td>
-
-                  <td className="py-3.5 px-4">
-                    {c.isActive ? <Badge variant="active" className="bg-paper text-ink ">نشط</Badge> : <Badge variant="cancelled" className="bg-paper text-ink ">محظور</Badge>}
-                  </td>
-
-                  <td className="py-3.5 px-4 text-muted">{formatDate(c.joinedDate)}</td>
-                </tr>
+                <CustomerRow key={c.id} c={c} />
               ))}
             </tbody>
           </table>
         </div>
       </div>
     </div>
+  );
+}
+
+function CustomerRow({ c }: { c: MockCustomer }) {
+  return (
+    <tr className="hover:bg-paper/70 transition-colors">
+      <td className="py-3.5 px-4">
+        <div className="flex items-center gap-3">
+          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-ink font-bold">
+            {c.name.charAt(0)}
+          </div>
+          <div>
+            <p className="font-bold text-ink">{c.name}</p>
+            <p className="text-[11px] text-muted">{c.email}</p>
+          </div>
+        </div>
+      </td>
+
+      <td className="py-3.5 px-4 font-latin text-muted tabular-nums" dir="ltr">
+        {c.phone}
+      </td>
+
+      <td className="py-3.5 px-4">
+        {c.role === "admin" ? (
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-black bg-paper px-2 py-0.5 rounded-md">
+            <Shield01Icon size={12} />
+            <span>مدير (Admin)</span>
+          </span>
+        ) : (
+          <span className="text-[11px] text-muted">عميل عادي</span>
+        )}
+      </td>
+
+      <td className="py-3.5 px-4 font-latin font-semibold tabular-nums text-ink">{c.ordersCount} طلبات</td>
+
+      <td className="py-3.5 px-4 font-latin font-bold tabular-nums text-ink">${c.totalSpent}</td>
+
+      <td className="py-3.5 px-4">
+        {c.isActive ? <Badge variant="active">نشط</Badge> : <Badge variant="cancelled">محظور</Badge>}
+      </td>
+
+      <td className="py-3.5 px-4 text-muted">{formatDate(c.joinedDate)}</td>
+    </tr>
   );
 }

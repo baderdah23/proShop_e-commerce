@@ -10,19 +10,17 @@ export default function AdminCouponsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div>
-        <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">إدارة كوبونات الخصم</h2>
+        <h2 className="text-[26px] font-bold leading-snug text-ink">إدارة كوبونات الخصم</h2>
         <p className="mt-1 text-sm text-muted">
           إنشاء وتفعيل كوبونات الخصم الثابتة والنسبية المتوافقة مع موديل coupons في الباك إند
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Create Coupon Form (Col Span 1) */}
         <div className="bg-surface p-6 rounded-2xl border border-line h-fit">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-line">
-            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
+            <span className="grid size-9 place-items-center rounded-full bg-peach text-ink">
               <Ticket01Icon size={18} />
             </span>
             <h3 className="font-black text-sm text-ink">إضافة كوبون جديد</h3>
@@ -78,7 +76,6 @@ export default function AdminCouponsPage() {
           </form>
         </div>
 
-        {/* Coupons List (Col Span 2) */}
         <div className="lg:col-span-2 bg-surface rounded-2xl border border-line overflow-hidden">
           <div className="p-4 border-b border-line flex items-center justify-between gap-4">
             <h3 className="font-black text-sm text-ink">الكوبونات المسجلة</h3>
@@ -99,33 +96,7 @@ export default function AdminCouponsPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 {coupons.map((c) => (
-                  <tr key={c.coupon_id} className="hover:bg-paper/70 transition-colors">
-                    <td className="py-3.5 px-4">
-                      <span className="font-latin font-bold text-xs text-black bg-paper px-2 py-0.5 rounded-md">
-                        {c.code}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4 text-muted">
-                      {c.discount_type === "percentage" ? "نسبة مئوية" : "مبلغ ثابت"}
-                    </td>
-                    <td className="py-3.5 px-4 font-black tabular-nums text-ink">
-                      {c.discount_type === "percentage" ? `${c.discount_value}%` : `$${c.discount_value}`}
-                    </td>
-                    <td className="py-3.5 px-4 text-muted tabular-nums">
-                      {c.used_count} / {c.max_uses}
-                    </td>
-                    <td className="py-3.5 px-4">
-                      {c.is_active ? <Badge variant="active" className="bg-paper text-ink ">نشط</Badge> : <Badge variant="cancelled" className="bg-paper text-ink ">معطل</Badge>}
-                    </td>
-                    <td className="py-3.5 px-4 text-end">
-                      <button
-                        type="button"
-                        className="grid size-8 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors"
-                      >
-                        <Delete01Icon size={14} />
-                      </button>
-                    </td>
-                  </tr>
+                  <CouponRow key={c.coupon_id} c={c} />
                 ))}
               </tbody>
             </table>
@@ -133,5 +104,37 @@ export default function AdminCouponsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+function CouponRow({ c }: { c: (typeof STATIC_COUPONS)[number] }) {
+  return (
+    <tr className="hover:bg-paper/70 transition-colors">
+      <td className="py-3.5 px-4">
+        <span className="font-latin font-bold text-xs text-black bg-paper px-2 py-0.5 rounded-md">
+          {c.code}
+        </span>
+      </td>
+      <td className="py-3.5 px-4 text-muted">
+        {c.discount_type === "percentage" ? "نسبة مئوية" : "مبلغ ثابت"}
+      </td>
+      <td className="py-3.5 px-4 font-black tabular-nums text-ink">
+        {c.discount_type === "percentage" ? `${c.discount_value}%` : `$${c.discount_value}`}
+      </td>
+      <td className="py-3.5 px-4 text-muted tabular-nums">
+        {c.used_count} / {c.max_uses}
+      </td>
+      <td className="py-3.5 px-4">
+        {c.is_active ? <Badge variant="active">نشط</Badge> : <Badge variant="cancelled">معطل</Badge>}
+      </td>
+      <td className="py-3.5 px-4 text-end">
+        <button
+          type="button"
+          className="grid size-8 place-items-center rounded-lg border border-ink/20 text-ink hover:bg-ink/10 transition-colors"
+        >
+          <Delete01Icon size={14} />
+        </button>
+      </td>
+    </tr>
   );
 }
