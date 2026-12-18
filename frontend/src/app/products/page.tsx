@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Navbar } from "@/shared/components/Navbar";
 import { Footer } from "@/shared/components/Footer";
-import { ProductCard } from "@/features/products/components/ProductCard";
-import { getCatalogProducts } from "@/features/products";
+import { ProductCard, getCatalogProducts } from "@/features/products";
 import { fetchOrFallback } from "@/lib/api/fetch-or-fallback";
 import type { Brand, Category } from "@/shared/types";
 import { ArrowRight01Icon, FilterIcon, Search01Icon } from "hugeicons-react";
@@ -48,21 +47,17 @@ export default async function ProductsPage({
   const brands = brandsRes?.brands ?? [];
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <main className="shell flex-1 py-10 sm:py-12">
-        <header className="mb-9 border-b border-line pb-8">
-          <div className="mb-4 flex items-center gap-2.5">
-            <span className="size-1.5 rounded-full bg-ink" />
-            <span className="eyebrow text-ink">Catalogue / 01</span>
-          </div>
-          <h1 className="text-[30px] font-black leading-[1.15] text-ink [overflow-wrap:anywhere] sm:text-[44px]">
+        <header className="mb-7 flex flex-wrap items-baseline gap-4">
+          <h1 className="page-title [overflow-wrap:anywhere]">
             {search ? (
               <>
                 نتائج البحث عن <bdi>«{search}»</bdi>
               </>
             ) : (
-              "كافة المنتجات والعتاد"
+              "كل المنتجات"
             )}
           </h1>
           {productsRes && (
@@ -72,92 +67,12 @@ export default async function ProductsPage({
           )}
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
-          <aside className="lg:sticky lg:top-6 lg:h-fit">
-            <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-5">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-0.5 bg-ink"
-              />
-              <div className="flex items-center justify-between border-b border-line pb-4">
-                <span className="flex items-center gap-2.5 text-[13px] font-black text-ink">
-                  <span className="grid size-8 place-items-center rounded-lg bg-ink text-white">
-                    <FilterIcon size={15} />
-                  </span>
-                  تصفية النتائج
-                </span>
-                <Link
-                  href="/products"
-                  className="text-[11px] font-bold text-muted hover:text-ink"
-                >
-                  إعادة ضبط
-                </Link>
-              </div>
-              <div className="mt-5 space-y-6">
-                <FilterList
-                  field="category"
-                  params={params}
-                  title="القسم"
-                  items={categories.map((entry) => ({
-                    id: entry.category_id,
-                    label:
-                      entry.category_name_ar ||
-                      entry.category_name_en ||
-                      entry.name_ar ||
-                      entry.name_en ||
-                      "",
-                  }))}
-                />
-                <FilterList
-                  field="brand"
-                  params={params}
-                  title="العلامة التجارية"
-                  items={brands.map((entry) => ({
-                    id: entry.brand_id,
-                    label: entry.name || "",
-                  }))}
-                />
-              </div>
-            </div>
-          </aside>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-8">
+          <CatalogFilters categories={categories} brands={brands} params={params} />
           <div className="min-w-0 space-y-6">
-            <form
-              action="/products"
-              className="grid gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
-            >
-              <input type="hidden" name="category" value={category} />
-              <input type="hidden" name="brand" value={brand} />
-              <div className="relative w-full sm:flex-1">
-                <Search01Icon
-                  size={16}
-                  className="absolute start-3 top-1/2 -translate-y-1/2 text-muted"
-                />
-                <input
-                  type="search"
-                  name="search"
-                  defaultValue={search}
-                  aria-label="البحث في المنتجات"
-                  placeholder="ابحث باسم المنتج"
-                  className="h-11 w-full rounded-xl border border-line bg-paper ps-9 pe-3 text-[12px] text-ink outline-none transition-all placeholder:text-muted/70 focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
-                />
-              </div>
-              <select
-                className="h-11 rounded-xl border border-line bg-paper px-3 text-[12px] font-bold text-ink outline-none transition-colors focus:border-ink focus:bg-surface"
-                name="sort"
-                defaultValue={sort}
-                aria-label="ترتيب المنتجات"
-              >
-                <option value="newest">الأحدث</option>
-                <option value="price_asc">السعر: من الأقل للأعلى</option>
-                <option value="price_desc">السعر: من الأعلى للأقل</option>
-                <option value="oldest">الأقدم</option>
-              </select>
-              <button className="action-primary h-11 px-5 text-sm font-bold">
-                تطبيق
-              </button>
-            </form>
+            <CatalogToolbar category={category} brand={brand} search={search} sort={sort} />
             {products.length > 0 ? (
-              <div className="grid grid-cols-2 gap-x-4 gap-y-7 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 xl:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard key={product.product_id} product={product} />
                 ))}
@@ -301,10 +216,10 @@ function FilterList({
   const selected = firstValue(params[field]);
   return (
     <div>
-      <h2 className="mb-3 border-b border-line pb-2 text-sm font-bold">
+      <h2 className="mb-1.5 text-xs text-muted lg:mb-3 lg:border-b lg:border-line lg:pb-2 lg:text-sm lg:text-ink font-bold">
         {title}
       </h2>
-      <div>
+      <div className="flex gap-2 overflow-x-auto lg:block">
         {[{ id: "", label: "الكل" }, ...items].map(({ id, label }) => {
           const value = String(id);
           return (
@@ -314,8 +229,8 @@ function FilterList({
               aria-current={value === selected ? "true" : undefined}
               className={
                 value === selected
-                  ? "block bg-ink px-3 py-2 text-sm text-white"
-                  : "block px-3 py-2 text-sm hover:bg-paper"
+                  ? "block shrink-0 whitespace-nowrap rounded-full bg-peach px-3 py-2 text-sm font-bold text-spice"
+                  : "block shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm hover:bg-white"
               }
             >
               {label}
@@ -324,5 +239,93 @@ function FilterList({
         })}
       </div>
     </div>
+  );
+}
+
+function CatalogFilters({ categories, brands, params }: { categories: Category[]; brands: Brand[]; params: SearchParams }) {
+  return (
+    <aside className="lg:sticky lg:top-6 lg:h-fit">
+      <details className="rounded-2xl bg-paper p-4" open>
+        <summary className="flex cursor-pointer items-center justify-between">
+          <span className="flex items-center gap-2.5 text-[13px] font-black text-ink">
+            <span className="grid size-8 place-items-center rounded-full bg-orange text-ink">
+              <FilterIcon size={15} />
+            </span>
+            تصفية النتائج
+          </span>
+          <Link
+            href="/products"
+            className="text-[11px] font-bold text-muted hover:text-ink"
+          >
+            إعادة ضبط
+          </Link>
+        </summary>
+        <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:block lg:space-y-6">
+          <FilterList
+            field="category"
+            params={params}
+            title="القسم"
+            items={categories.map((entry) => ({
+              id: entry.category_id,
+              label:
+                entry.category_name_ar ||
+                entry.category_name_en ||
+                entry.name_ar ||
+                entry.name_en ||
+                "",
+            }))}
+          />
+          <FilterList
+            field="brand"
+            params={params}
+            title="العلامة التجارية"
+            items={brands.map((entry) => ({
+              id: entry.brand_id,
+              label: entry.name || "",
+            }))}
+          />
+        </div>
+      </details>
+    </aside>
+  );
+}
+
+function CatalogToolbar({ category, brand, search, sort }: { category: string; brand: string; search: string; sort: string }) {
+  return (
+    <form
+      action="/products"
+      className="grid grid-cols-[1fr_auto] gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
+    >
+      <input type="hidden" name="category" value={category} />
+      <input type="hidden" name="brand" value={brand} />
+      <div className="relative col-span-full w-full sm:col-auto">
+        <Search01Icon
+          size={16}
+          className="absolute start-3 top-1/2 -translate-y-1/2 text-muted"
+        />
+        <input
+          type="search"
+          name="search"
+          defaultValue={search}
+          aria-label="البحث في المنتجات"
+          placeholder="ابحث باسم المنتج"
+          className="h-11 w-full rounded-full border border-line bg-paper ps-9 pe-3 text-[12px] text-ink outline-none transition-all placeholder:text-muted/70 focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10"
+        />
+      </div>
+      <select
+        className="h-11 rounded-full border border-line bg-paper px-3 text-[12px] font-bold text-ink outline-none transition-colors focus:border-ink focus:bg-surface"
+        name="sort"
+        defaultValue={sort}
+        aria-label="ترتيب المنتجات"
+      >
+        <option value="newest">الأحدث</option>
+        <option value="price_asc">السعر: من الأقل للأعلى</option>
+        <option value="price_desc">السعر: من الأعلى للأقل</option>
+        <option value="oldest">الأقدم</option>
+      </select>
+      <button className="action-primary h-11 px-5 text-sm font-bold">
+        تطبيق
+      </button>
+    </form>
   );
 }

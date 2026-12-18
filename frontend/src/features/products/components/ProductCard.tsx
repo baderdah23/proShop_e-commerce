@@ -1,39 +1,61 @@
 import Link from "next/link";
-import { ArrowLeft01Icon, StarIcon } from "hugeicons-react";
+import { LuShoppingBag, LuStar } from "react-icons/lu";
 import type { Product } from "@/shared/types";
-import { formatPrice } from "@/shared/utils";
+import { ProductPhoto } from "@/shared/components/ProductPhoto";
+import { cn } from "@/shared/utils";
 
-export function ProductCard({ product }: { product: Product }) {
-  const originalPrice = Number(product.price);
-  const discountPrice = Number(product.discount_price);
-  const hasDiscount = discountPrice > 0 && discountPrice < originalPrice;
-  const price = hasDiscount ? discountPrice : originalPrice;
+interface CardProps {
+  product: Product;
+  compact?: boolean;
+}
+
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency", currency: "USD", trailingZeroDisplay: "stripIfInteger",
+});
+
+/**
+ * @param props Catalog record, horizontal shelf treatment.
+ * @returns A product detail link with pricing and rating.
+ * @example <ProductCard product={product} />
+ */
+export function ProductCard({ product, compact = false }: CardProps) {
+  const original = Number(product.price);
+  const discount = Number(product.discount_price);
+  const price = discount > 0 && discount < original ? discount : original;
+  const href = `/products/${encodeURIComponent(product.slug)}?id=${encodeURIComponent(product.product_id)}`;
 
   return (
-    <Link
-      href={`/products/${encodeURIComponent(product.slug)}?id=${encodeURIComponent(product.product_id)}`}
-      className="group flex min-w-0 flex-col border-b border-line pb-4 text-ink"
-    >
-      <div className="relative aspect-[5/4] overflow-hidden bg-surface">
-        <img src={product.image_url} alt="" loading="lazy" decoding="async" className="size-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.04] sm:p-7" />
-        {hasDiscount && (
-          <span dir="ltr" className="absolute start-2 top-2 bg-ink px-2 py-1 font-latin text-xs font-bold text-white">
-            −{Math.round((1 - price / originalPrice) * 100)}%
-          </span>
-        )}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-        <span>{product.brand_name || product.category_name}</span>
-        <span className="inline-flex items-center gap-1"><StarIcon size={12} className="fill-current" />{product.rating_avg} ({product.rating_count})</span>
-      </div>
-      <h3 dir="auto" className="my-2 line-clamp-2 text-start text-base font-bold leading-snug">{product.name}</h3>
-      <div className="mt-auto flex items-end justify-between gap-2 pt-2">
-        <span className="flex flex-wrap items-baseline gap-2 font-latin">
-          <b dir="ltr">{formatPrice(price)}</b>
-          {hasDiscount && <del dir="ltr" className="text-xs text-muted">{formatPrice(originalPrice)}</del>}
-        </span>
-        <ArrowLeft01Icon size={17} className="shrink-0" />
-      </div>
-    </Link>
+    <article className="min-w-0">
+      <Link href={href} className={cn("group flex h-full gap-3 sm:gap-4", compact ? "items-center" : "flex-col")}>
+        <div className={cn("relative isolate grid shrink-0 place-items-center overflow-hidden rounded-2xl bg-paper", compact ? "aspect-square w-[41%] max-w-64 md:aspect-[1.32]" : "aspect-[1.06] w-full")}>
+          <ProductPhoto slug={product.slug} src={product.image_url}
+            className={cn("absolute inset-0 p-[14%] transition-transform duration-300 group-hover:scale-105", compact ? "pt-10 sm:pt-14" : "pt-[24%] sm:p-[16%]")} />
+          {price < original && (
+            <span dir="ltr" className="absolute top-2 right-2 rounded-full bg-white px-2 py-1 text-[11px] font-extrabold text-spice sm:top-4 sm:right-4 sm:text-[13px]">
+              −{Math.round((1 - price / original) * 100)}%
+            </span>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-2 px-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-muted sm:text-[13px]">
+            <bdi>{product.brand_name || product.category_name}</bdi>
+            <span dir="ltr" className="inline-flex items-center gap-1">
+              <LuStar className="fill-amber-400 text-amber-400" />
+              <b className="text-ink">{Number(product.rating_avg).toFixed(1)}</b> ({product.rating_count})
+            </span>
+          </div>
+          <h3 dir="auto" className="line-clamp-2 text-right text-sm font-extrabold leading-snug tracking-tight group-hover:text-spice sm:text-lg">{product.name}</h3>
+          <div className="mt-auto flex items-center justify-between gap-1 pt-2">
+            <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 font-latin">
+              <bdi className="text-base font-extrabold sm:text-[22px]">{dollars.format(price)}</bdi>
+              {price < original && <del dir="ltr" className="text-xs text-muted sm:text-sm">{dollars.format(original)}</del>}
+            </span>
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white group-hover:bg-spice sm:size-11">
+              <LuShoppingBag size={18} aria-hidden />
+            </span>
+          </div>
+        </div>
+      </Link>
+    </article>
   );
 }

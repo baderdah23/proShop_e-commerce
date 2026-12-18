@@ -89,13 +89,6 @@ export function ReviewDialog({
       >
         <div className="mb-6 flex items-start justify-between gap-4 border-b border-line pb-5">
           <div>
-            <span className="eyebrow flex items-center gap-2 text-ink">
-              <span
-                aria-hidden="true"
-                className="size-1.5 rounded-full bg-ink"
-              />
-              CUSTOMER VOICE / 01
-            </span>
             <h2
               id="review-dialog-title"
               className="mt-2.5 text-[21px] font-black leading-tight tracking-tight text-ink"
@@ -141,7 +134,7 @@ export function ReviewDialog({
                     <StarIcon
                       size={28}
                       className={
-                        isFilled ? "fill-ink text-ink" : "text-line"
+                        isFilled ? "fill-amber-400 text-amber-400 text-ink" : "text-line"
                       }
                     />
                   </button>
