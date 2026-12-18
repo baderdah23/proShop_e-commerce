@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import { BrandMark } from "./BrandMark";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -30,24 +31,12 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-full lg:w-64 lg:min-h-screen bg-surface border-e border-line flex flex-col justify-between shrink-0 select-none z-30">
+    <aside className="w-full min-w-0 lg:w-64 max-h-[50dvh] overflow-y-auto lg:max-h-full bg-surface border-e border-line flex flex-col justify-between shrink-0 select-none z-30">
       <div>
-        {/* Brand / Logo */}
-        <div className="px-5 py-3 lg:p-6 flex items-center gap-3 border-b border-line">
-          <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-white">
-            <Store01Icon size={22} className="text-white" />
-          </div>
-          <div>
-            <h1 className="text-ink font-bold text-base tracking-tight">
-              برو ستور
-            </h1>
-            <span className="text-[11px] font-semibold text-muted bg-paper px-2.5 py-0.5 rounded-full inline-block mt-0.5 border border-line">
-              لوحة الإدارة
-            </span>
-          </div>
+        <div className="px-5 py-3 lg:p-5 flex items-center gap-3 border-b border-line">
+          <BrandMark />
         </div>
 
-        {/* Navigation Links */}
         <nav className="flex gap-1 overflow-x-auto p-2 lg:block lg:space-y-1.5 lg:p-4">
           {navigationItems.map((item) => {
             const isActive =
@@ -59,15 +48,15 @@ export function AdminSidebar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "relative flex shrink-0 items-center gap-3.5 px-4 py-3 rounded-xl text-sm transition-all duration-200",
-                  "before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-full before:content-['']",
                   isActive
-                    ? "bg-paper text-ink font-bold before:bg-ink"
-                    : "text-muted hover:bg-paper hover:text-ink font-medium before:bg-transparent",
+                    ? "bg-peach text-spice font-bold"
+                    : "text-muted hover:bg-paper hover:text-ink font-medium",
                 )}
               >
-                <Icon size={20} className={isActive ? "text-ink" : "text-muted"} />
+                <Icon size={20} className={isActive ? "text-spice" : "text-muted"} />
                 <span>{item.name}</span>
               </Link>
             );
@@ -75,7 +64,6 @@ export function AdminSidebar() {
         </nav>
       </div>
 
-      {/* Bottom Actions */}
       <div className="flex items-center border-t border-line px-3 lg:block lg:space-y-1 lg:p-4">
         <Link
           href="/"

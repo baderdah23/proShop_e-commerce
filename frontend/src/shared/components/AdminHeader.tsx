@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import {
   Notification01Icon,
   Search01Icon,
@@ -10,7 +7,7 @@ import {
 
 export function AdminHeader() {
   return (
-    <header className="min-h-16 bg-surface border-b border-line px-4 sm:px-8 flex items-center justify-between gap-6 sticky top-0 z-20">
+    <header className="min-h-16 bg-surface border-b border-line px-4 sm:px-8 flex items-center justify-between gap-2 shrink-0 z-20">
       {/* Quick Search */}
       <div className="relative w-full max-w-xs">
         <Search01Icon
@@ -19,8 +16,9 @@ export function AdminHeader() {
         />
         <input
           type="text"
+          aria-label="بحث الإدارة"
           placeholder="ابحث عن منتج، طلب، عميل..."
-          className="w-full ps-10 pe-4 py-2.5 bg-paper border border-line rounded-xl text-xs text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-all"
+          className="w-full ps-10 pe-4 py-2.5 bg-paper border border-line rounded-full text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-all"
         />
       </div>
 
@@ -28,15 +26,15 @@ export function AdminHeader() {
       <div className="flex items-center gap-3 sm:gap-4">
         {/* Status Indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-paper border border-line text-xs font-semibold text-ink">
-          <span className="size-2 rounded-full bg-ink" />
-          <span>النظام متصل وجاهز</span>
+          <span className="size-2 rounded-full bg-orange" />
+          <span>لوحة الإدارة</span>
         </div>
 
         {/* Notifications */}
         <button
           type="button"
           aria-label="التنبيهات"
-          className="relative grid size-10 place-items-center rounded-xl border border-line text-muted hover:bg-paper hover:text-ink transition-colors"
+          className="relative grid size-10 place-items-center rounded-full border border-line text-muted hover:bg-paper hover:text-ink transition-colors"
         >
           <Notification01Icon size={20} className="text-muted" />
           <span className="absolute top-2.5 end-2.5 size-2 rounded-full bg-ink" />
@@ -44,7 +42,7 @@ export function AdminHeader() {
 
         {/* Admin Profile */}
         <div className="flex items-center gap-3 ps-3 border-s border-line">
-          <div className="grid size-10 place-items-center rounded-xl bg-paper border border-line text-ink">
+          <div className="grid size-10 place-items-center rounded-full bg-peach border border-line text-ink">
             <User02Icon size={20} className="text-ink" />
           </div>
           <div className="hidden text-start sm:block">
