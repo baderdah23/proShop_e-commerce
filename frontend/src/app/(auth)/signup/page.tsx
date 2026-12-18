@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Navbar } from "@/shared/components/Navbar";
 import { Footer } from "@/shared/components/Footer";
 import { Button } from "@/shared/components/Button";
+import { EmailField, PasswordField, useAuth } from "@/features/auth";
 import { Input } from "@/shared/components/Input";
-import { Mail01Icon, LockPasswordIcon, User02Icon, Call02Icon, Store01Icon } from "hugeicons-react";
+import { User02Icon, Call02Icon } from "hugeicons-react";
 import type { FormEvent } from "react";
 import SpinerLoader from "@/shared/components/SpinerLoader";
 import { clientFetch } from "@/lib/api/client";
@@ -13,7 +14,6 @@ import { useFormSubmit } from "@/shared/hooks/useFormSubmit";
 import { SignupSchema } from "@/validations/auth/auth.schema";
 import { toast } from "@/shared/components/Toast";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/features/auth";
 
 interface SignupResponse {
   success: boolean;
@@ -67,14 +67,10 @@ export default function SignupPage() {
       <Navbar />
 
       <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-10">
-        <div className="surface w-full max-w-5xl overflow-hidden lg:grid lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="p-8 sm:p-12 lg:p-14">
+        <div className="surface w-full shadow-[0_18px_60px_-38px_rgba(54,34,10,0.22)] max-w-5xl overflow-hidden lg:grid lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="p-6 sm:p-12 lg:p-14">
             <div className="space-y-3">
-              <span className="eyebrow inline-flex items-center gap-2 text-ink">
-                <Store01Icon size={14} />
-                انضم إلى برو ستور
-              </span>
-              <h1 className="text-3xl font-black leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
+              <h1 className="page-title">
                 إنشاء حساب جديد
               </h1>
               <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -92,15 +88,7 @@ export default function SignupPage() {
                 icon={<User02Icon size={16} />}
               />
 
-              <Input
-                label="البريد الإلكتروني"
-                inputId="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
-                required
-                icon={<Mail01Icon size={16} />}
-              />
+              <EmailField />
 
               <Input
                 label="رقم الهاتف"
@@ -112,15 +100,7 @@ export default function SignupPage() {
                 icon={<Call02Icon size={16} />}
               />
 
-              <Input
-                label="كلمة المرور"
-                inputId="password"
-                name="password"
-                type="password"
-                placeholder="••••••••"
-                required
-                icon={<LockPasswordIcon size={16} />}
-              />
+              <PasswordField newAccount />
 
               {error && (
                 <p
@@ -154,7 +134,7 @@ export default function SignupPage() {
               لديك حساب بالفعل؟{""}
               <Link
                 href="/login"
-                className="font-bold text-ink transition-colors hover:text-black hover:underline"
+                className="font-bold text-ink transition-colors text-spice hover:underline"
               >
                 تسجيل الدخول
               </Link>

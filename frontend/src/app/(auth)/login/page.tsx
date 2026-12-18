@@ -1,23 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { Navbar } from "@/shared/components/Navbar";
-import { Footer } from "@/shared/components/Footer";
 import { Button } from "@/shared/components/Button";
-import { Input } from "@/shared/components/Input";
-import { Mail01Icon, LockPasswordIcon, Store01Icon } from "hugeicons-react";
 import { useFormSubmit } from "@/shared/hooks/useFormSubmit";
 import type { FormEvent } from "react";
 import { toast } from "@/shared/components/Toast";
 import { LoginSchema } from "@/validations/auth/auth.schema";
 import { clientFetch } from "@/lib/api/client";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/features/auth";
+import { BrandMark } from "@/shared/components/BrandMark";
+import { LuArrowRight } from "react-icons/lu";
+import { EmailField, PasswordField, useAuth } from "@/features/auth";
 
 export default function LoginPage() {
   const router = useRouter();
   const auth = useAuth();
-  const { error, submit } = useFormSubmit({
+  const { submit } = useFormSubmit({
     successMessage: "تم تسجيل الدخول بنجاح",
     fallbackErrorMessage: "تعذر تسجيل الدخول، حاول مرة أخرى",
   });
@@ -55,80 +53,38 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-paper">
-      <Navbar />
+    <main className="grid min-h-dvh lg:grid-cols-2">
+      <div className="flex flex-col px-6 py-7 sm:px-12 lg:py-10">
+        <header className="flex items-center justify-between gap-3">
+          <BrandMark />
+          <Link href="/" className="flex items-center gap-2 text-xs font-bold text-muted hover:text-spice sm:text-sm">
+            <LuArrowRight aria-hidden /> العودة للمتجر
+          </Link>
+        </header>
+        <section className="mx-auto my-auto w-full max-w-[410px] py-12">
+          <h1 className="page-title">تسجيل الدخول</h1>
+          <p className="mt-3 text-sm leading-7 text-muted">ادخل لحسابك لمتابعة طلباتك ومنتجاتك المفضلة.</p>
+          <LoginForm onSubmit={handleSubmit} />
+          <p className="mt-8 border-t border-line pt-6 text-center text-sm text-muted">
+            ليس لديك حساب؟{" "}
+            <Link href="/signup" className="font-bold text-spice hover:underline">أنشئ حساباً جديداً</Link>
+          </p>
+        </section>
+      </div>
+      <div aria-hidden className="m-5 ms-0 hidden rounded-3xl bg-orange bg-[url('/images/hero/orange.webp')] bg-cover bg-[position:12%_center] lg:block" />
+    </main>
+  );
+}
 
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-10">
-        <div className="surface w-full max-w-5xl overflow-hidden lg:grid lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="p-8 sm:p-12 lg:p-14">
-            <div className="space-y-3">
-              <span className="eyebrow inline-flex items-center gap-2 text-ink">
-                <Store01Icon size={14} />
-                بوابة العملاء
-              </span>
-              <h1 className="text-3xl font-black leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
-                تسجيل الدخول
-              </h1>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">
-                أدخل بيانات حسابك للوصول إلى طلباتك وسلة المشتريات
-              </p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="mt-10 space-y-5">
-              <Input
-                label="البريد الإلكتروني"
-                inputId="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
-                required
-                icon={<Mail01Icon size={16} />}
-              />
-
-              <Input
-                label="كلمة المرور"
-                inputId="password"
-                name="password"
-                type="password"
-                placeholder="••••••••"
-                required
-                icon={<LockPasswordIcon size={16} />}
-              />
-
-              <Button
-                variant="primary"
-                size="lg"
-                className="mt-2 w-full"
-              >
-                تسجيل الدخول
-              </Button>
-            </form>
-
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-              <Link
-                href="/forgot-password"
-                className="text-sm font-bold text-ink transition-colors hover:text-black hover:underline"
-              >
-                نسيت كلمة المرور؟
-              </Link>
-
-              <p className="text-sm text-muted">
-                ليس لديك حساب بعد؟{""}
-                <Link
-                  href="/signup"
-                  className="font-bold text-ink transition-colors hover:text-black hover:underline"
-                >
-                  أنشئ حساباً جديداً
-                </Link>
-              </p>
-            </div>
-          </div>
-
-          <aside className="account-photo"><p>منصة متكاملة لأجهزتك وطلباتك — مواصفات واضحة، ضمان معتمد، وتوصيل موثوق.</p></aside>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+function LoginForm({ onSubmit }: { onSubmit: (event: FormEvent<HTMLFormElement>) => void }) {
+  return (
+    <form onSubmit={onSubmit} className="mt-8 space-y-5">
+      <EmailField />
+      <PasswordField />
+      <Link href="/forgot-password" className="block w-fit text-sm font-semibold text-spice hover:underline">
+        نسيت كلمة المرور؟
+      </Link>
+      <Button type="submit" size="lg" className="w-full">تسجيل الدخول</Button>
+    </form>
   );
 }

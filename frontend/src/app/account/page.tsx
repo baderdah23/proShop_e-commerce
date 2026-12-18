@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Navbar } from "@/shared/components/Navbar";
-import { Footer } from "@/shared/components/Footer";
+import { StoreShell } from "@/shared/components/StoreShell";
 import { Button } from "@/shared/components/Button";
 import SpinerLoader from "@/shared/components/SpinerLoader";
 import type { Address, ApiResponse, Order } from "@/shared/types";
 import { formatPrice } from "@/shared/utils";
 import { FavouriteIcon, Settings01Icon, User02Icon } from "hugeicons-react";
-import { useAuth } from "@/features/auth";
+import { useAuth, type User } from "@/features/auth";
 import { toast } from "@/shared/components/Toast";
 import { clientFetch } from "@/lib/api/client";
 
@@ -89,98 +88,30 @@ export default function AccountPage() {
 
   if (auth?.isLoading || (isLoading && !addresses.length && !orders.length)) {
     return (
-      <Shell>
+      <StoreShell muted>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 py-24 text-muted">
           <SpinerLoader className="size-8 border-ink" />
           <span className="text-[13px] font-bold">
             جاري تحميل بيانات الحساب...
           </span>
         </div>
-      </Shell>
+      </StoreShell>
     );
   }
 
   return (
-    <Shell>
+    <StoreShell muted>
       <main className="shell flex-1 space-y-7 py-10 sm:py-14">
-        <div>
-          <span className="eyebrow flex items-center gap-2 text-ink">
-            <span className="size-1.5 rounded-full bg-ink" />
-            ACCOUNT / OVERVIEW
-          </span>
-          <h1 className="mt-2 text-[28px] font-black leading-tight tracking-[-0.03em] text-ink sm:text-[36px]">حسابي</h1>
+        <div className="rounded-2xl bg-peach p-6 sm:p-8">
+          <h1 className="page-title">حسابي</h1>
           <p className="mt-2 text-[13px] text-muted">
             إدارة معلوماتك وعناوينك وطلباتك
           </p>
         </div>
 
-        <section className="surface p-6 sm:p-8">
-          <div className="mb-6 flex items-center gap-3 border-b border-line pb-5">
-            <span className="grid size-9 place-items-center rounded-xl bg-paper text-ink">
-              <User02Icon size={18} />
-            </span>
-            <h2 className="text-lg font-black tracking-tight text-ink">المعلومات الشخصية</h2>
-          </div>
-          <form className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <Field label="الاسم الكامل" defaultValue={user?.full_name ?? ""} />
-            <Field
-              label="البريد الإلكتروني"
-              type="email"
-              defaultValue={user?.email ?? ""}
-            />
-            <Field label="رقم الهاتف" defaultValue={user?.phone ?? ""} />
-            <Button type="button" className="md:col-span-3 md:w-fit">
-              حفظ المعلومات
-            </Button>
-          </form>
-        </section>
+        <PersonalDetails user={user} />
 
-        <section className="surface p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-            <h2 className="text-lg font-black tracking-tight text-ink">العناوين</h2>
-            <Button type="button" size="sm">
-              إضافة عنوان
-            </Button>
-          </div>
-          {addresses?.length === 0 && (
-            <p className="mb-5 text-[13px] text-muted">
-              لا توجد عناوين محفوظة.
-            </p>
-          )}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {addresses.map((address) => (
-              <div
-                key={address.address_id}
-                className="space-y-3 rounded-2xl border border-line bg-paper p-4 transition-colors hover:border-ink/30 hover:bg-surface"
-              >
-                <div className="flex flex-wrap justify-between gap-3">
-                  <div>
-                    <strong className="text-[13px] font-black text-ink">{address.label}</strong>
-                    {address.is_default && (
-                      <span className="ms-2 rounded-full bg-paper px-2.5 py-1 text-[10px] font-bold text-black">
-                        الافتراضي
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex gap-3 text-[12px] font-bold">
-                    <button type="button" className="text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">
-                      تعديل
-                    </button>
-                    <button type="button" className="text-ink underline decoration-ink/40 underline-offset-4 hover:text-ink/80">
-                      حذف
-                    </button>
-                  </div>
-                </div>
-                <p className="text-[12px] leading-6 text-muted">
-                  {address.full_name}، {address.phone}
-                  <br />
-                  {address.country}، {address.city}، {address.street}،{""}
-                  {address.building}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <AddressBook addresses={addresses} />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Link
@@ -225,7 +156,7 @@ export default function AccountPage() {
           )}
         </section>
       </main>
-    </Shell>
+    </StoreShell>
   );
 }
 
@@ -296,12 +227,78 @@ function OrderTracking({ order }: { order: Order }) {
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function PersonalDetails({ user }: { user?: User | null }) {
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <Navbar />
-      {children}
-      <Footer />
-    </div>
+    <section className="surface p-6 sm:p-8">
+      <div className="mb-6 flex items-center gap-3 border-b border-line pb-5">
+        <span className="grid size-9 place-items-center rounded-full bg-orange text-ink">
+          <User02Icon size={18} />
+        </span>
+        <h2 className="text-lg font-black tracking-tight text-ink">المعلومات الشخصية</h2>
+      </div>
+      <form className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <Field label="الاسم الكامل" defaultValue={user?.full_name ?? ""} />
+        <Field
+          label="البريد الإلكتروني"
+          type="email"
+          defaultValue={user?.email ?? ""}
+        />
+        <Field label="رقم الهاتف" defaultValue={user?.phone ?? ""} />
+        <Button type="button" className="md:col-span-3 md:w-fit">
+          حفظ المعلومات
+        </Button>
+      </form>
+    </section>
+  );
+}
+
+function AddressBook({ addresses }: { addresses: Address[] }) {
+  return (
+    <section className="surface p-6 sm:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
+        <h2 className="text-lg font-black tracking-tight text-ink">العناوين</h2>
+        <Button type="button" size="sm">
+          إضافة عنوان
+        </Button>
+      </div>
+      {addresses?.length === 0 && (
+        <p className="mb-5 text-[13px] text-muted">
+          لا توجد عناوين محفوظة.
+        </p>
+      )}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {addresses.map((address) => (
+          <div
+            key={address.address_id}
+            className="space-y-3 rounded-2xl border border-line bg-paper p-4 transition-colors hover:border-ink/30 hover:bg-surface"
+          >
+            <div className="flex flex-wrap justify-between gap-3">
+              <div>
+                <strong className="text-[13px] font-black text-ink">{address.label}</strong>
+                {address.is_default && (
+                  <span className="ms-2 rounded-full bg-peach px-2.5 py-1 text-[10px] font-bold text-black">
+                    الافتراضي
+                  </span>
+                )}
+              </div>
+              <div className="flex gap-3 text-[12px] font-bold">
+                <button type="button" className="text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">
+                  تعديل
+                </button>
+                <button type="button" className="text-ink underline decoration-ink/40 underline-offset-4 hover:text-ink/80">
+                  حذف
+                </button>
+              </div>
+            </div>
+            <p className="text-[12px] leading-6 text-muted">
+              {address.full_name}، {address.phone}
+              <br />
+              {address.country}، {address.city}، {address.street}،{""}
+              {address.building}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
