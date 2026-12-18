@@ -81,8 +81,8 @@ export default function SearchBar({ onNavigate }: { onNavigate?: () => void }) {
             searchDialogRef.current?.focusLastItem();
           }
         }}
-        placeholder="ابحث باسم المنتج"
-        className="h-11 w-full rounded-xl border border-line bg-surface ps-11 pe-10 text-[13px] [&::-webkit-search-cancel-button]:hidden"
+        placeholder="ابحث عن منتج أو علامة تجارية"
+        className="h-11 w-full rounded-full bg-paper ps-12 pe-11 text-sm text-ink placeholder:text-muted sm:h-12 [&::-webkit-search-cancel-button]:hidden"
       />
       {query && (
         <button type="button" aria-label="مسح البحث" className="absolute inset-y-0 end-0 grid w-12 place-items-center"

@@ -1,5 +1,6 @@
 "use client";
 
+import { ProductPhoto } from "@/shared/components/ProductPhoto";
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import { Cancel01Icon } from "hugeicons-react";
 import type { Product } from "@/shared/types";
@@ -82,9 +83,9 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
     };
 
     return (
-      <div id={items.length === 0 ? listId : undefined} className="absolute top-full start-0 end-0 z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-surface">
+      <div id={items.length === 0 ? listId : undefined} className="absolute top-full start-0 end-0 z-50 mt-2 overflow-hidden rounded-2xl bg-surface shadow-[0_12px_45px_-12px_rgb(32_28_24_/_0.25)]">
         <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
-          <span className="eyebrow text-muted">نتائج البحث</span>
+          <span className="text-sm font-semibold text-muted">نتائج البحث</span>
           <button
             type="button"
             onClick={onClose}
@@ -136,15 +137,7 @@ export const SearchDialog = forwardRef<SearchDialogRef, SearchDialogProps>(
                 className="group flex w-full items-center gap-3 p-3 text-start transition-colors hover:bg-paper focus:bg-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-inset"
               >
                 <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-paper p-1">
-                  {product.image_url ? (
-                    <img
-                      src={product.image_url}
-                      alt=""
-                      className="size-full object-contain"
-                    />
-                  ) : (
-                    <div className="size-full rounded-lg bg-line" />
-                  )}
+                  <ProductPhoto slug={product.slug} src={product.image_url} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13px] font-bold text-ink transition-colors group-hover:text-ink group-focus:text-ink">

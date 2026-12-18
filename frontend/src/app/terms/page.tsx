@@ -8,19 +8,15 @@ export default function TermsPage() {
     <div className="min-h-screen flex flex-col bg-paper">
       <Navbar />
 
-      <main className="flex-1 shell py-14 sm:py-20">
+      <main className="flex-1 shell py-8 sm:py-14">
         <div className="mx-auto max-w-4xl">
-          <header className="border-b border-line pb-8">
-            <div className="flex items-center gap-3">
-              <span className="size-2 rounded-full bg-ink" aria-hidden="true" />
-              <span className="eyebrow font-latin text-muted">PROSTORE / TERMS</span>
-            </div>
-            <div className="mt-6 flex items-start gap-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-white">
+          <header className="rounded-3xl bg-peach p-6 sm:p-10">
+            <div className="flex items-start gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-orange text-ink">
                 <File01Icon size={24} />
               </span>
               <div>
-                <h1 className="mt-1 text-4xl font-black leading-[1.15] tracking-[-0.035em] text-ink sm:text-5xl">
+                <h1 className="page-title">
                   شروط وأحكام الاستخدام والضمان
                 </h1>
                 <p className="mt-3 text-sm text-muted">سارية على كافة المشتريات والتجميعات</p>
@@ -28,10 +24,10 @@ export default function TermsPage() {
             </div>
           </header>
 
-          <div className="surface mt-10 p-8 sm:p-12">
+          <div className="surface mt-5 p-6 sm:p-10">
             <div className="divide-y divide-line">
               <section className="py-8 first:pt-0 last:pb-0">
-                <h2 className="border-s-2 border-ink ps-4 text-base font-black text-ink">
+                <h2 className="text-xl font-black text-ink">
                   1. شروط الضمان والاستبدال
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted sm:text-[15px]">
@@ -40,7 +36,7 @@ export default function TermsPage() {
               </section>
 
               <section className="py-8 first:pt-0 last:pb-0">
-                <h2 className="border-s-2 border-ink ps-4 text-base font-black text-ink">
+                <h2 className="text-xl font-black text-ink">
                   2. سياسة الشحن والتوصيل
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted sm:text-[15px]">
@@ -49,7 +45,7 @@ export default function TermsPage() {
               </section>
 
               <section className="py-8 first:pt-0 last:pb-0">
-                <h2 className="border-s-2 border-ink ps-4 text-base font-black text-ink">
+                <h2 className="text-xl font-black text-ink">
                   3. الإلغاء والاسترجاع
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted sm:text-[15px]">

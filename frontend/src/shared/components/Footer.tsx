@@ -15,31 +15,31 @@ const quickLinks = [
 ];
 
 const categoryLinks = [
-  { label: "كروت الشاشة (GPUs)", href: "/products?category=1" },
-  { label: "المعالجات (CPUs)", href: "/products?category=2" },
-  { label: "لابتوبات الألعاب عالية الأداء", href: "/products?category=3" },
-  { label: "لوحات الأم والرامات", href: "/products?category=4" },
+  { label: "موبايلات وتابلت", href: "/products?category=1" },
+  { label: "شاشات", href: "/products?category=2" },
+  { label: "إكسسوارات", href: "/products?category=3" },
+  { label: "كروت شاشة", href: "/products?category=4" },
 ];
 
 export function Footer() {
   return (
     <footer className="store-footer mt-auto border-t border-line bg-surface text-ink">
-      <div className="shell pt-16 pb-8 sm:pt-20">
-        <div className="grid grid-cols-1 gap-12 border-b border-line pb-14 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <BrandMark />
+      <div className="shell pt-10 pb-6 sm:pt-12">
+        <div className="grid grid-cols-2 gap-8 border-b border-line pb-9 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
+            <BrandMark tone="light" />
             <p className="mt-6 max-w-xs text-[13px] leading-7 text-muted">
-              وجهة متخصصة لتجميعات الألعاب، أجهزة الإنتاج وقطع الحواسيب.
+              متجر للهواتف والشاشات وعتاد الألعاب.
               نختار كل قطعة بعناية، ونختبرها قبل أن تصل إليك.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[11px] font-bold text-ink">
               <Shield01Icon size={14} />
-              ضمان معتمد 36 شهراً
+              ضمان معتمد حسب المنتج
             </div>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="eyebrow mb-5 text-muted">استكشف</h3>
+            <h3 className="mb-4 text-base font-bold text-ink">استكشف</h3>
             <ul className="space-y-3.5 text-[13px] text-muted">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -52,7 +52,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="eyebrow mb-5 text-muted">الأقسام</h3>
+            <h3 className="mb-4 text-base font-bold text-ink">الأقسام</h3>
             <ul className="space-y-3.5 text-[13px] text-muted">
               {categoryLinks.map((link) => (
                 <li key={link.href}>
@@ -64,8 +64,8 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
-            <h3 className="eyebrow mb-5 text-muted">ابقَ على اطلاع</h3>
+          <div className="col-span-2 lg:col-span-4">
+            <h3 className="mb-4 text-base font-bold text-ink">ابقَ على اطلاع</h3>
             <p className="mb-5 max-w-sm text-[13px] leading-6 text-muted">
               اشترك في نشرتنا لتصلك العروض الحقيقية وإصدارات العتاد الجديدة.
             </p>
