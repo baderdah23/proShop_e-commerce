@@ -9,7 +9,7 @@ import { LoginSchema } from "@/validations/auth/auth.schema";
 import { clientFetch } from "@/lib/api/client";
 import { useRouter } from "next/navigation";
 import { BrandMark } from "@/shared/components/BrandMark";
-import { LuArrowRight } from "react-icons/lu";
+import { ArrowRight02Icon } from "hugeicons-react";
 import { EmailField, PasswordField, useAuth } from "@/features/auth";
 
 export default function LoginPage() {
@@ -58,7 +58,7 @@ export default function LoginPage() {
         <header className="flex items-center justify-between gap-3">
           <BrandMark />
           <Link href="/" className="flex items-center gap-2 text-xs font-bold text-muted hover:text-spice sm:text-sm">
-            <LuArrowRight aria-hidden /> العودة للمتجر
+            <ArrowRight02Icon size={17} aria-hidden /> العودة للمتجر
           </Link>
         </header>
         <section className="mx-auto my-auto w-full max-w-[410px] py-12">

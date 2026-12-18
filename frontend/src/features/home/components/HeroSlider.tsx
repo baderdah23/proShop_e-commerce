@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { LuChevronLeft, LuChevronRight, LuShoppingBag } from "react-icons/lu";
+import { ArrowLeft01Icon, ArrowRight01Icon, ShoppingBag01Icon } from "hugeicons-react";
 import { heroSlides } from "../config/hero-slides";
 
 /** Manual, cyclic product campaigns. <HeroSlider /> links to matching live inventory. */
@@ -26,7 +26,7 @@ export function HeroSlider() {
         <p dir="ltr" className="mt-2 text-[clamp(0.68rem,1.75vw,1.5rem)] font-bold tracking-tight">{slide.model}</p>
         <Link href={`/products?search=${encodeURIComponent(slide.search)}`}
           className={`mt-3 inline-flex min-h-10 items-center gap-3 rounded-full px-5 text-xs font-bold transition-colors sm:mt-6 sm:h-[54px] sm:px-8 sm:text-base ${slide.dark ? "bg-white text-ink hover:bg-peach" : "action-primary"}`}>
-          تسوّق الآن <LuShoppingBag aria-hidden />
+          تسوّق الآن <ShoppingBag01Icon size={17} aria-hidden />
         </Link>
       </div>
       <div className="absolute start-2 bottom-2 flex gap-1.5 sm:start-6 sm:bottom-6 sm:gap-2">
@@ -34,7 +34,7 @@ export function HeroSlider() {
           <button key={step} type="button" onClick={() => advance(step)}
             className="grid size-9 place-items-center rounded-full bg-white text-ink transition hover:bg-peach sm:size-11"
             aria-label={step === 1 ? "العرض التالي" : "العرض السابق"}>
-            {step === 1 ? <LuChevronLeft size={19} /> : <LuChevronRight size={19} />}
+            {step === 1 ? <ArrowLeft01Icon size={19} /> : <ArrowRight01Icon size={19} />}
           </button>
         ))}
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuGrid2X2, LuHeadset, LuRefreshCw, LuShieldCheck, LuTruck } from "react-icons/lu";
+import { GridViewIcon, CustomerService01Icon, Refresh01Icon, Shield01Icon, DeliveryTruck01Icon } from "hugeicons-react";
 import { BrandStrip, HeroSlider } from "@/features/home";
 import { ProductCard } from "@/features/products";
 import { fetchOrFallback } from "@/lib/api/fetch-or-fallback";
@@ -12,10 +12,10 @@ import type { Category, Product } from "@/shared/types";
 import { categoryPhoto } from "@/shared/utils/category-photo";
 
 const benefits = [
-  [LuTruck, "شحن مجاني", "للطلبات فوق 100 دولار"],
-  [LuShieldCheck, "ضمان رسمي", "على عيوب الصناعة"],
-  [LuRefreshCw, "استرجاع واستبدال", "خلال 14 يوماً وفق الشروط"],
-  [LuHeadset, "دعم فني", "استشارات مجانية"],
+  [DeliveryTruck01Icon, "شحن مجاني", "للطلبات فوق 100 دولار"],
+  [Shield01Icon, "ضمان رسمي", "على عيوب الصناعة"],
+  [Refresh01Icon, "استرجاع واستبدال", "خلال 14 يوماً وفق الشروط"],
+  [CustomerService01Icon, "دعم فني", "استشارات مجانية"],
 ] as const;
 
 type ProductsResponse = { success: boolean; products: Product[] };
@@ -70,7 +70,7 @@ export default async function HomePage() {
             </Link>
           ))}
           <Link href="/categories" className="hidden items-center gap-3 whitespace-nowrap hover:text-spice md:flex">
-            <LuGrid2X2 size={19} /> كل الأقسام
+            <GridViewIcon size={19} /> كل الأقسام
           </Link>
         </nav>
         <HeroSlider />
@@ -81,7 +81,7 @@ export default async function HomePage() {
           </div>
         </section>
         <Link href="/terms" className="my-8 flex min-h-20 flex-wrap items-center justify-center gap-3 rounded-2xl bg-peach p-4 text-center text-sm font-bold sm:my-11 sm:min-h-24 sm:gap-5 sm:text-xl">
-          <LuTruck size={27} /> شحن مجاني للطلبات فوق 100 دولار
+          <DeliveryTruck01Icon size={27} /> شحن مجاني للطلبات فوق 100 دولار
           <span className="rounded-full border border-ink px-4 py-2 text-xs sm:text-sm">شروط الشحن</span>
         </Link>
         <section>

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import { AlertCircleIcon, Cancel01Icon, CheckmarkCircle01Icon, InformationCircleIcon } from "hugeicons-react";
+import { useSyncExternalStore } from "react";
 
 export type ToastType = "success" | "error" | "info";
 
@@ -101,58 +102,14 @@ export const toast = {
   dismiss,
 };
 
-const typeStyles: Record<ToastType, { chip: string; icon: React.ReactNode }> = {
-  success: {
-    chip: "text-ink bg-paper",
-    icon: (
-      <svg
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        aria-hidden="true"
-        className="w-5 h-5"
-      >
-        <path
-          fillRule="evenodd"
-          d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"
-          clipRule="evenodd"
-        />
-      </svg>
-    ),
-  },
-  error: {
-    chip: "text-ink bg-paper",
-    icon: (
-      <svg
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        aria-hidden="true"
-        className="w-5 h-5"
-      >
-        <path d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z" />
-      </svg>
-    ),
-  },
-  info: {
-    chip: "text-ink bg-paper",
-    icon: (
-      <svg
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        aria-hidden="true"
-        className="w-5 h-5"
-      >
-        <path
-          fillRule="evenodd"
-          d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 1.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2.5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V7.5a1 1 0 0 1 1-1Zm0 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
-          clipRule="evenodd"
-        />
-      </svg>
-    ),
-  },
-};
+const toastIcons = {
+  success: CheckmarkCircle01Icon,
+  error: AlertCircleIcon,
+  info: InformationCircleIcon,
+} satisfies Record<ToastType, typeof InformationCircleIcon>;
 
 function ToastCard({ item }: { item: ToastItem }) {
-  const style = typeStyles[item.type];
+  const Icon = toastIcons[item.type];
 
   return (
     <div
@@ -160,10 +117,8 @@ function ToastCard({ item }: { item: ToastItem }) {
       dir="rtl"
       className="pointer-events-auto flex w-full items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3"
     >
-      <span
-        className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center ${style.chip}`}
-      >
-        {style.icon}
+      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-paper text-ink">
+        <Icon size={20} aria-hidden />
       </span>
 
       <p className="flex-1 pt-1 text-[13px] font-bold leading-relaxed text-ink">
@@ -176,14 +131,7 @@ function ToastCard({ item }: { item: ToastItem }) {
         aria-label="إغلاق الرسالة"
         className="grid size-7 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-paper hover:text-ink"
       >
-        <svg
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          aria-hidden="true"
-          className="w-4 h-4"
-        >
-          <path d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z" />
-        </svg>
+        <Cancel01Icon size={16} aria-hidden />
       </button>
     </div>
   );

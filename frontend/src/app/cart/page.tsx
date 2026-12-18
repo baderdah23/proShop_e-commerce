@@ -1,3 +1,4 @@
+import { QuantityButton } from "@/shared/components/QuantityButton";
 import { ProductPhoto } from "@/shared/components/ProductPhoto";
 import Link from "next/link";
 import { StoreShell } from "@/shared/components/StoreShell";
@@ -42,9 +43,9 @@ export default function CartPage() {
                     <p className="font-latin mt-1 text-xs text-muted">{formatPrice(Number(item.product_price))}</p>
                   </div>
                   <div className="flex items-center overflow-hidden rounded-xl border border-line bg-paper">
-                    <button type="button" className="size-10 text-base text-ink transition-colors hover:bg-paper hover:text-ink">−</button>
+                    <QuantityButton />
                     <span className="font-latin w-8 text-center text-[13px] font-bold text-ink">{item.quantity}</span>
-                    <button type="button" className="size-8 text-base text-ink transition-colors hover:bg-paper hover:text-ink">+</button>
+                    <QuantityButton increase />
                   </div>
                   <strong className="font-latin w-24 text-end text-[15px] font-black text-ink">{formatPrice(Number(item.total_item_price))}</strong>
                   <button type="button" className="grid size-9 place-items-center rounded-xl text-ink transition-colors hover:bg-ink/10" aria-label="حذف المنتج">

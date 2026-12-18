@@ -1,3 +1,4 @@
+import { QuantityButton } from "@/shared/components/QuantityButton";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { Navbar } from "@/shared/components/Navbar";
@@ -80,21 +81,11 @@ export default async function ProductDetailPage({
             <div className="space-y-4 border-t border-line pt-6">
               <div className="grid grid-cols-[1fr_auto] items-center gap-3 sm:flex">
                 <div className="flex items-center justify-between rounded-xl border border-line bg-paper p-1 sm:justify-start">
-                  <button
-                    type="button"
-                    className="flex size-10 items-center justify-center rounded-lg text-[14px] font-bold text-muted transition-colors hover:bg-surface hover:text-ink"
-                  >
-                    -
-                  </button>
+                  <QuantityButton />
                   <span className="font-latin w-12 text-center text-[14px] font-black text-ink">
                     1
                   </span>
-                  <button
-                    type="button"
-                    className="flex size-10 items-center justify-center rounded-lg text-[14px] font-bold text-muted transition-colors hover:bg-surface hover:text-ink"
-                  >
-                    +
-                  </button>
+                  <QuantityButton increase />
                 </div>
 
                 <WishlistButton

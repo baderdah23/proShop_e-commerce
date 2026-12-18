@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LuImage } from "react-icons/lu";
+import { ImageNotFound01Icon } from "hugeicons-react";
 import { productPhotos } from "@/shared/data/product-photos";
 import { cn } from "@/shared/utils";
 
@@ -21,7 +21,7 @@ interface PhotoProps {
 export function ProductPhoto({ slug, src, alt = "", className, priority, onError }: PhotoProps) {
   const photo = slug && Object.hasOwn(productPhotos, slug) ? productPhotos[slug] : undefined;
   const url = photo ? `/images/products/${photo.sku}.webp` : src;
-  if (!url) return <LuImage aria-label="لا توجد صورة" className="m-auto size-9 text-muted" />;
+  if (!url) return <ImageNotFound01Icon aria-label="لا توجد صورة" className="m-auto size-9 text-muted" />;
 
   return (
     <Image src={url} alt={alt} width={780} height={780} priority={priority} unoptimized

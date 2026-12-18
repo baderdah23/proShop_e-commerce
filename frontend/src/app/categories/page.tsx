@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuArrowLeft } from "react-icons/lu";
+import { ArrowLeft02Icon } from "hugeicons-react";
 import { Navbar } from "@/shared/components/Navbar";
 import { Footer } from "@/shared/components/Footer";
 import { ProductPhoto } from "@/shared/components/ProductPhoto";
@@ -29,7 +29,7 @@ export default async function CategoriesPage() {
                 </div>
                 <h2 className="mt-4 flex items-center justify-between gap-2 text-sm font-bold sm:text-xl">
                   {category.category_name_ar || category.name_ar || category.category_name_en}
-                  <LuArrowLeft className="shrink-0" />
+                  <ArrowLeft02Icon size={18} aria-hidden className="shrink-0" />
                 </h2>
                 <p className="mt-1 text-xs text-muted sm:text-sm">{category.category_name_en || category.name_en}</p>
               </Link>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuShoppingBag, LuStar } from "react-icons/lu";
+import { ShoppingBag01Icon, StarIcon } from "hugeicons-react";
 import type { Product } from "@/shared/types";
 import { ProductPhoto } from "@/shared/components/ProductPhoto";
 import { cn } from "@/shared/utils";
@@ -40,7 +40,7 @@ export function ProductCard({ product, compact = false }: CardProps) {
           <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-muted sm:text-[13px]">
             <bdi>{product.brand_name || product.category_name}</bdi>
             <span dir="ltr" className="inline-flex items-center gap-1">
-              <LuStar className="fill-amber-400 text-amber-400" />
+              <StarIcon size={14} aria-hidden className="fill-amber-400 text-amber-400" />
               <b className="text-ink">{Number(product.rating_avg).toFixed(1)}</b> ({product.rating_count})
             </span>
           </div>
@@ -51,7 +51,7 @@ export function ProductCard({ product, compact = false }: CardProps) {
               {price < original && <del dir="ltr" className="text-xs text-muted sm:text-sm">{dollars.format(original)}</del>}
             </span>
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white group-hover:bg-spice sm:size-11">
-              <LuShoppingBag size={18} aria-hidden />
+              <ShoppingBag01Icon size={18} aria-hidden />
             </span>
           </div>
         </div>

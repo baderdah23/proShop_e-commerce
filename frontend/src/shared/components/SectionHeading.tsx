@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuArrowLeft } from "react-icons/lu";
+import { ArrowLeft02Icon } from "hugeicons-react";
 
 interface SectionHeadingProps {
   title: string;
@@ -12,7 +12,7 @@ export function SectionHeading({ title, action }: SectionHeadingProps) {
     <div className="flex items-center justify-between gap-3">
       <h2 className="text-xl font-bold sm:text-[32px]">{title}</h2>
       <Link href={action.href} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold underline underline-offset-8 hover:text-spice sm:text-[15px]">
-        {action.label}<LuArrowLeft size={17} />
+        {action.label}<ArrowLeft02Icon size={17} />
       </Link>
     </div>
   );

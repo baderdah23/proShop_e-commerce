@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LuHeart, LuMenu, LuShoppingCart, LuTruck, LuUserRound, LuX } from "react-icons/lu";
+import { FavouriteIcon, Menu01Icon, ShoppingCart01Icon, DeliveryTruck01Icon, User02Icon, Cancel01Icon } from "hugeicons-react";
 import { useAuth } from "@/features/auth";
 import { BrandMark } from "./BrandMark";
 import SearchBar from "./SearchBar";
@@ -18,7 +18,7 @@ export function Navbar() {
   return (
     <header className="relative z-40 bg-surface">
       <div className="flex min-h-8 items-center justify-center gap-2 bg-ink py-1.5 text-xs text-white sm:text-[13px]">
-        <LuTruck size={17} aria-hidden /> شحن مجاني للطلبات فوق <bdi>$100</bdi>
+        <DeliveryTruck01Icon size={17} aria-hidden /> شحن مجاني للطلبات فوق <bdi>$100</bdi>
       </div>
       <div className="shell grid grid-cols-[auto_1fr_auto] items-center gap-x-2 gap-y-3 max-[360px]:gap-x-0 py-3 md:min-h-[92px] md:grid-cols-[1fr_auto_1fr] md:gap-8 xl:gap-14">
         <button
@@ -26,7 +26,7 @@ export function Navbar() {
           aria-label={open ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={open}
           aria-controls="shop-links" onClick={() => setOpen(!open)}
         >
-          {open ? <LuX size={22} /> : <LuMenu size={22} />}
+          {open ? <Cancel01Icon size={22} /> : <Menu01Icon size={22} />}
         </button>
         <div className="col-span-full row-start-2 md:col-span-1 md:row-start-1">
           <SearchBar onNavigate={() => setOpen(false)} />
@@ -34,13 +34,13 @@ export function Navbar() {
         <BrandMark className="max-[360px]:[&>span:last-child]:text-lg" />
         <div className="flex items-center justify-end gap-1 max-[360px]:gap-0 text-sm font-semibold sm:gap-3">
           <Link href={user ? "/account" : "/login"} aria-label={accountLabel} className="flex min-h-10 min-w-10 items-center justify-center gap-2 hover:text-spice">
-            <LuUserRound size={21} /><span className="hidden max-w-28 truncate lg:block">{accountLabel}</span>
+            <User02Icon size={21} /><span className="hidden max-w-28 truncate lg:block">{accountLabel}</span>
           </Link>
           <Link href="/wishlist" aria-label="المفضلة" className="grid size-10 place-items-center hover:text-spice">
-            <LuHeart size={21} />
+            <FavouriteIcon size={21} />
           </Link>
           <Link href="/cart" aria-label="سلة المشتريات" className="flex min-h-10 min-w-10 items-center justify-center gap-2 hover:text-spice">
-            <LuShoppingCart size={21} /><span className="hidden lg:block">السلة</span>
+            <ShoppingCart01Icon size={21} /><span className="hidden lg:block">السلة</span>
           </Link>
         </div>
       </div>
