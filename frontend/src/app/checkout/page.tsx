@@ -1,5 +1,4 @@
-import { Navbar } from "@/shared/components/Navbar";
-import { Footer } from "@/shared/components/Footer";
+import { StoreShell } from "@/shared/components/StoreShell";
 import { Button } from "@/shared/components/Button";
 import { STATIC_ADDRESSES, STATIC_CART } from "@/shared/data/mock-data";
 import { formatPrice } from "@/shared/utils";
@@ -16,88 +15,76 @@ export default function CheckoutPage() {
   const shipping = subtotal > 100 ? 0 : 15;
 
   return (
-    <Shell>
+    <StoreShell>
       <main className="shell flex-1 py-10 sm:py-14">
         <div className="mb-9">
-          <span className="eyebrow flex items-center gap-2 text-ink">
-            <span className="size-1.5 rounded-full bg-ink" />
-            CHECKOUT / 01
-          </span>
-          <h1 className="mt-2 text-[28px] font-black leading-tight tracking-[-0.03em] text-ink sm:text-[36px]">إتمام الطلب</h1>
+          <h1 className="page-title">إتمام الطلب</h1>
         </div>
         {items.length === 0 ? (
           <div className="surface p-10 text-center text-sm font-bold text-ink">السلة فارغة.</div>
         ) : (
           <form className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-            <section className="surface space-y-6 p-6 sm:p-8 lg:col-span-7">
+            <section className="space-y-6 pe-0 lg:pe-6 lg:col-span-7">
               <div className="border-b border-line pb-5">
-                <span className="eyebrow flex items-center gap-2 text-ink">
-                  <span className="size-1.5 rounded-full bg-ink" />
-                  DELIVERY DETAILS
-                </span>
                 <h2 className="mt-2 text-lg font-black tracking-tight text-ink">عنوان التوصيل</h2>
               </div>
               {addresses.length > 0 && (
                 <fieldset className="space-y-3">
-                  <legend className="mb-1 text-[12px] font-bold text-muted">اختر عنواناً محفوظاً</legend>
+                  <legend className="mb-1 text-sm font-bold text-muted">اختر عنواناً محفوظاً</legend>
                   {addresses.map((savedAddress) => (
-                    <label key={savedAddress.address_id} className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-paper p-4 text-[12px] leading-6 text-muted transition-colors has-checked:border-ink has-checked:bg-paper">
+                    <label key={savedAddress.address_id} className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-paper p-4 text-sm leading-6 text-muted transition-colors has-checked:border-spice has-checked:bg-peach">
                       <input
                         type="radio"
                         name="address"
                         defaultChecked={selectedAddress?.address_id === savedAddress.address_id}
-                        className="mt-1 accent-ink"
+                        className="mt-1 accent-spice"
                       />
                       <span><strong className="font-black text-ink">{savedAddress.label}</strong><br />{savedAddress.city}، {savedAddress.street}، {savedAddress.building}</span>
                     </label>
                   ))}
                 </fieldset>
               )}
-              <button type="button" className="text-[12px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">إضافة عنوان جديد</button>
+              <button type="button" className="text-sm font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">إضافة عنوان جديد</button>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="block text-[12px] font-bold text-ink/80">
+                <label className="block text-sm font-bold text-ink/80">
                   الاسم الكامل
                   <input defaultValue={selectedAddress?.full_name || ""} className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10" />
                 </label>
-                <label className="block text-[12px] font-bold text-ink/80">
+                <label className="block text-sm font-bold text-ink/80">
                   رقم الهاتف
                   <input defaultValue={selectedAddress?.phone || ""} className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10" />
                 </label>
-                <label className="block text-[12px] font-bold text-ink/80">
+                <label className="block text-sm font-bold text-ink/80">
                   الدولة
                   <input defaultValue={selectedAddress?.country || ""} className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10" />
                 </label>
-                <label className="block text-[12px] font-bold text-ink/80">
+                <label className="block text-sm font-bold text-ink/80">
                   المدينة
                   <input defaultValue={selectedAddress?.city || ""} className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10" />
                 </label>
-                <label className="block text-[12px] font-bold text-ink/80">
+                <label className="block text-sm font-bold text-ink/80">
                   الشارع
                   <input defaultValue={selectedAddress?.street || ""} className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10" />
                 </label>
-                <label className="block text-[12px] font-bold text-ink/80">
+                <label className="block text-sm font-bold text-ink/80">
                   المبنى
                   <input defaultValue={selectedAddress?.building || ""} className="mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13px] font-normal text-ink outline-none transition-colors placeholder:text-muted focus:border-ink focus:bg-surface focus:ring-4 focus:ring-ink/10" />
                 </label>
               </div>
               <fieldset className="space-y-3 border-t border-line pt-6">
-                <legend className="mb-1 px-1 text-[12px] font-bold text-muted">طريقة الدفع</legend>
-                <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-paper p-4 text-[12px] font-semibold text-ink transition-colors has-checked:border-ink has-checked:bg-paper">
-                  <input type="radio" name="payment" defaultChecked className="accent-ink" />
+                <legend className="mb-1 px-1 text-sm font-bold text-muted">طريقة الدفع</legend>
+                <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-paper p-4 text-sm font-semibold text-ink transition-colors has-checked:border-spice has-checked:bg-peach">
+                  <input type="radio" name="payment" defaultChecked className="accent-spice" />
                   الدفع عند الاستلام
                 </label>
-                <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-paper p-4 text-[12px] font-semibold text-ink transition-colors has-checked:border-ink has-checked:bg-paper">
-                  <input type="radio" name="payment" className="accent-ink" />
+                <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-paper p-4 text-sm font-semibold text-ink transition-colors has-checked:border-spice has-checked:bg-peach">
+                  <input type="radio" name="payment" className="accent-spice" />
                   بطاقة ائتمانية (يتطلب إكمالاً عبر Stripe)
                 </label>
               </fieldset>
             </section>
-            <aside className="surface sticky top-6 space-y-5 p-6 sm:p-7 lg:col-span-5 lg:top-24">
+            <aside className="rounded-2xl bg-paper lg:sticky top-6 space-y-5 p-6 sm:p-7 lg:col-span-5 lg:top-24">
               <div className="border-b border-line pb-4">
-                <span className="eyebrow flex items-center gap-2 text-ink">
-                  <span className="size-1.5 rounded-full bg-ink" />
-                  ORDER SUMMARY
-                </span>
                 <h2 className="mt-1.5 text-xl font-black tracking-tight text-ink">ملخص الطلب</h2>
               </div>
               <div className="space-y-3 text-[13px]">
@@ -113,7 +100,6 @@ export default function CheckoutPage() {
           </form>
         )}
       </main>
-    </Shell>
+    </StoreShell>
   );
 }
-function Shell({ children }: { children: React.ReactNode }) { return <div className="flex min-h-screen flex-col bg-paper"><Navbar />{children}<Footer /></div>; }

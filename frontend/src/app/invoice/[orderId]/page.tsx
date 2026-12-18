@@ -1,7 +1,6 @@
 import { use } from "react";
 import Link from "next/link";
-import { Navbar } from "@/shared/components/Navbar";
-import { Footer } from "@/shared/components/Footer";
+import { StoreShell } from "@/shared/components/StoreShell";
 import { Button } from "@/shared/components/Button";
 import { STATIC_ORDERS } from "@/shared/data/mock-data";
 import type { Order } from "@/shared/types";
@@ -49,7 +48,7 @@ export default function InvoicePage({ params }: { params: Promise<{ orderId: str
     : null;
 
   return (
-    <Shell>
+    <StoreShell muted>
       <main className="shell flex-1 py-10 sm:py-14">
         <div className="print:hidden mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4">
           <Button type="button">طباعة الفاتورة</Button>
@@ -58,7 +57,7 @@ export default function InvoicePage({ params }: { params: Promise<{ orderId: str
 
         {invoice && <InvoiceDoc invoice={invoice} />}
       </main>
-    </Shell>
+    </StoreShell>
   );
 }
 
@@ -69,13 +68,9 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
     <div className="rounded-xl border border-line bg-surface p-6 sm:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
       <header className="flex flex-wrap items-start justify-between gap-5 border-b border-line pb-7">
         <div>
-          <span className="eyebrow flex items-center gap-2 text-ink">
-            <span className="size-1.5 rounded-full bg-ink" />
-            PROSTORE / INVOICE
-          </span>
           <h1 className="mt-2 text-[26px] font-black tracking-tight text-ink">برو ستور</h1>
-          <span className="mt-3 block h-0.5 w-10 rounded-full bg-ink" />
-          <p className="font-latin mt-1 text-xs text-muted">× {invoice.invoiceNumber}</p>
+          <span className="mt-3 block h-0.5 w-10 rounded-full bg-orange" />
+          <p className="font-latin mt-1 text-xs text-muted">{invoice.invoiceNumber}</p>
         </div>
         <div className="text-end">
           <p className="text-sm font-black text-ink">فاتورة</p>
@@ -85,13 +80,13 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
 
       <div className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-2 sm:gap-6">
         <div className="rounded-2xl border border-line bg-paper p-4 text-[13px] leading-6">
-          <p className="eyebrow mb-3 text-ink">معلومات العميل</p>
+          <p className="mb-3 text-sm font-bold text-spice">معلومات العميل</p>
           <p className="font-bold text-ink">{order.customer_name || order.full_name}</p>
           <p className="font-latin text-muted" dir="ltr">{order.phone || "—"}</p>
           <p className="text-muted">{[order.city, order.street, order.building, order.country].filter(Boolean).join("، ")}</p>
         </div>
         <div className="rounded-2xl border border-line bg-paper p-4 text-[13px] leading-6">
-          <p className="eyebrow mb-3 text-ink">معلومات الطلب</p>
+          <p className="mb-3 text-sm font-bold text-spice">معلومات الطلب</p>
           <p className="text-muted">رقم الطلب: <strong className="font-latin font-black text-ink">{order.order_number}</strong></p>
           <p className="text-muted">الحالة: <strong className="font-black text-ink">{statusLabels[order.status] || order.status}</strong></p>
           {invoice.payment && (
@@ -100,7 +95,7 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
         </div>
       </div>
 
-      <table className="w-full text-[13px]">
+      <div className="overflow-x-auto"><table className="w-full text-[13px]">
         <thead>
           <tr className="border-y border-line bg-paper text-[11px] font-bold text-muted">
             <th className="px-2 py-3 text-start first:ps-3">المنتج</th>
@@ -121,7 +116,7 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <div className="ms-auto w-full space-y-2 py-7 text-[13px] sm:w-80">
         <div className="rounded-2xl border border-line bg-paper p-5">
@@ -148,4 +143,3 @@ function InvoiceDoc({ invoice }: { invoice: InvoiceData }) {
 }
 
 function createdAt(date: string | Date) { return typeof date === "string" ? new Date(date) : date; }
-function Shell({ children }: { children: React.ReactNode }) { return <div className="flex min-h-screen flex-col bg-paper"><Navbar />{children}<Footer /></div>; }

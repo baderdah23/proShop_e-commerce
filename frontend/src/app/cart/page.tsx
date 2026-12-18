@@ -1,8 +1,8 @@
+import { ProductPhoto } from "@/shared/components/ProductPhoto";
 import Link from "next/link";
-import { Navbar } from "@/shared/components/Navbar";
-import { Footer } from "@/shared/components/Footer";
+import { StoreShell } from "@/shared/components/StoreShell";
 import { Button } from "@/shared/components/Button";
-import { STATIC_CART } from "@/shared/data/mock-data";
+import { STATIC_CART, STATIC_PRODUCTS } from "@/shared/data/mock-data";
 import { formatPrice } from "@/shared/utils";
 import { Delete01Icon, Ticket01Icon } from "hugeicons-react";
 
@@ -17,14 +17,10 @@ export default function CartPage() {
   const total = Math.max(0, subtotal + shipping);
 
   return (
-    <PageShell>
+    <StoreShell>
       <main className="shell flex-1 py-10 sm:py-14">
         <div className="mb-9">
-          <span className="eyebrow flex items-center gap-2 text-ink">
-            <span className="size-1.5 rounded-full bg-ink" />
-            YOUR CART / 01
-          </span>
-          <h1 className="mt-2 text-[28px] font-black leading-tight tracking-[-0.03em] text-ink sm:text-[36px]">
+          <h1 className="page-title">
             سلة المشتريات ({items.length} منتجات)
           </h1>
         </div>
@@ -32,20 +28,21 @@ export default function CartPage() {
           <EmptyState title="سلة المشتريات فارغة" action={<Link href="/products" className="text-[13px] font-bold text-ink underline decoration-ink/40 underline-offset-4 hover:text-black">تصفح المنتجات</Link>} />
         ) : (
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="surface divide-y divide-line p-2 sm:p-3 lg:col-span-8">
+            <div className="divide-y divide-line border-y border-line lg:col-span-8">
               {items.map((item) => (
                 <div key={item.cart_item_id} className="flex flex-wrap items-center gap-4 px-3 py-5 sm:px-4">
-                  <img
+                  <ProductPhoto
+                    slug={STATIC_PRODUCTS.find((p) => p.product_id === item.product_id)?.slug}
                     src={item.product_image}
                     alt={item.product_name}
-                    className="size-20 rounded-2xl border border-line bg-paper object-contain p-2"
+                    className="size-24 rounded-2xl bg-paper p-3"
                   />
                   <div className="min-w-40 flex-1">
-                    <h2 className="text-[14px] font-black text-ink">{item.product_name}</h2>
+                    <h2 className="text-base font-bold text-ink">{item.product_name}</h2>
                     <p className="font-latin mt-1 text-xs text-muted">{formatPrice(Number(item.product_price))}</p>
                   </div>
                   <div className="flex items-center overflow-hidden rounded-xl border border-line bg-paper">
-                    <button type="button" className="size-8 text-base text-ink transition-colors hover:bg-paper hover:text-ink">−</button>
+                    <button type="button" className="size-10 text-base text-ink transition-colors hover:bg-paper hover:text-ink">−</button>
                     <span className="font-latin w-8 text-center text-[13px] font-bold text-ink">{item.quantity}</span>
                     <button type="button" className="size-8 text-base text-ink transition-colors hover:bg-paper hover:text-ink">+</button>
                   </div>
@@ -56,8 +53,8 @@ export default function CartPage() {
                 </div>
               ))}
             </div>
-            <aside className="space-y-5 lg:col-span-4">
-              <div className="coupon-edge border border-line bg-surface p-5">
+            <aside className="space-y-5 lg:sticky lg:top-5 lg:col-span-4">
+              <div className="rounded-2xl bg-peach p-5">
                 <form className="space-y-3">
                   <div className="h-0.5 w-8 rounded-full bg-ink" />
                   <label className="flex items-center gap-2 text-[13px] font-black text-ink"><Ticket01Icon size={16} className="text-ink" />هل لديك كوبون؟</label>
@@ -67,12 +64,8 @@ export default function CartPage() {
                   </div>
                 </form>
               </div>
-              <div className="surface space-y-4 p-6">
+              <div className="space-y-5 rounded-2xl bg-paper p-6">
                 <div className="border-b border-line pb-4">
-                  <span className="eyebrow flex items-center gap-2 text-ink">
-                    <span className="size-1.5 rounded-full bg-ink" />
-                    ORDER SUMMARY
-                  </span>
                   <h2 className="mt-1.5 text-xl font-black tracking-tight text-ink">ملخص الطلب</h2>
                 </div>
                 <div className="space-y-3 text-[13px]">
@@ -89,12 +82,8 @@ export default function CartPage() {
           </div>
         )}
       </main>
-    </PageShell>
+    </StoreShell>
   );
-}
-
-function PageShell({ children }: { children: React.ReactNode }) {
-  return <div className="flex min-h-screen flex-col bg-paper"><Navbar />{children}<Footer /></div>;
 }
 
 function EmptyState({ title, action }: { title: string; action: React.ReactNode }) {
