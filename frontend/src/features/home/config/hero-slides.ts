@@ -1,55 +1,42 @@
 export interface HeroSlide {
-  id: string;
   image: string;
-  alt: string;
-  eyebrow: string;
   title: string;
-  titleAccent: string;
-  subtitle: string;
-  priceNote: string;
-  cta: string;
-  href: string;
-  badge: string;
+  model: string;
+  search: string;
+  position: string;
+  dark?: boolean;
 }
 
+// The existing search route resolves live catalog entries without embedding database IDs.
 export const heroSlides: HeroSlide[] = [
   {
-    id: "gpus-deal",
-    image: "/images/hero/graphics-power-premium.webp",
-    alt: "بطاقات كروت الشاشة والعتاد الرسومي",
-    eyebrow: "عرض محدود للأسبوع",
-    title: "كروت شاشة الجيل الجديد",
-    titleAccent: "RTX 40 & RX 7000",
-    subtitle: "أعلى أداء للألعاب وصناعة المحتوى مع ضمان رسمي 36 شهراً وشحن مجاني.",
-    priceNote: "تبدأ الأسعار من $749",
-    cta: "تسوق كروت الشاشة",
-    href: "/products?category=4",
-    badge: "خصم حتى 25%",
+    image: "/images/hero/orange.webp",
+    title: "اسمع كل خطوة",
+    model: "Logitech G PRO X Wireless",
+    search: "G Pro X Wireless",
+    position: "object-[23%_center] sm:object-center",
   },
   {
-    id: "pcs-deal",
-    image: "/images/hero/gaming-command-premium.webp",
-    alt: "تجميعات حواسيب احترافية متكاملة",
-    eyebrow: "أحدث المعالجات 2026",
-    title: "تجميعات احترافية جاهزة",
-    titleAccent: "معالجات الجيل الأحدث",
-    subtitle: "اختبار استقرار وضغط قبل الشحن مع تركيب وتوصيل مجاني للباب.",
-    priceNote: "حزم تبدأ من $499",
-    cta: "استكشف التجميعات",
-    href: "/products",
-    badge: "توفير فوري حتى $180",
+    image: "/images/hero/blue.webp",
+    title: "صوّر أدق التفاصيل",
+    model: "Samsung Galaxy S24 Ultra",
+    search: "Galaxy S24 Ultra",
+    position: "object-[64%_center] sm:object-center",
+    dark: true,
   },
   {
-    id: "displays-deal",
-    image: "/images/hero/gaming-screen.webp",
-    alt: "شاشات ألعاب ومونتاج فائقة الوضوح",
-    eyebrow: "شاشات فائقة الوضوح",
-    title: "شاشات الألعاب والمونتاج",
-    titleAccent: "4K & OLED 240Hz",
-    subtitle: "ألوان دقيقة وزمن استجابة 0.03ms مع خيارات تقسيط ميسرة وبدون فوائد.",
-    priceNote: "تقسيط 0% بدون فوائد",
-    cta: "تصفح الشاشات",
-    href: "/products?category=2",
-    badge: "ضمان 3 سنوات معتمد",
+    image: "/images/hero/mint.webp",
+    title: "ارفع أداء جهازك",
+    model: "GeForce RTX 4090",
+    search: "RTX 4090",
+    position: "object-[48%_center] sm:object-[35%_center] lg:object-center",
+  },
+  {
+    image: "/images/hero/race.webp",
+    title: "وسّع مجال الرؤية",
+    model: "Samsung Odyssey G9",
+    search: "Odyssey G9",
+    position: "object-[48%_center] sm:object-center",
+    dark: true,
   },
 ];
