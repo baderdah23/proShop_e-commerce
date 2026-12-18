@@ -2,11 +2,11 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/shared/utils";
 
 const variants = {
-  active: "border-ink text-ink",
-  pending: "border-dashed border-ink text-ink",
-  cancelled: "border-line bg-paper text-muted",
-  completed: "border-ink bg-ink text-white",
-  draft: "border-dotted border-line text-muted",
+  active: "bg-emerald-50 text-emerald-900",
+  pending: "bg-peach text-spice",
+  cancelled: "bg-red-50 text-red-800",
+  completed: "bg-ink text-white",
+  draft: "bg-paper text-muted",
 };
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -15,7 +15,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ variant = "active", children, className, ...props }: BadgeProps) {
   return (
-    <span className={cn("inline-flex items-center border px-2.5 py-1 text-xs font-semibold", variants[variant], className)} {...props}>
+    <span className={cn("inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold", variants[variant], className)} {...props}>
       {children}
     </span>
   );

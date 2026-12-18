@@ -1,43 +1,22 @@
+import { BrandMark } from "@/shared/components/BrandMark";
+
 export default function Loading() {
   return (
-    <div
-      className="min-h-screen bg-paper text-ink"
-      role="status"
-      aria-label="جاري تحميل الصفحة"
-    >
-      <div className="h-20 border-b border-line bg-surface">
-        <div className="shell flex h-full items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="size-9 animate-pulse rounded-xl bg-paper" />
-            <div className="h-3 w-28 animate-pulse rounded-full bg-line" />
-          </div>
-          <div className="hidden items-center gap-3 sm:flex">
-            <div className="h-3 w-16 animate-pulse rounded-full bg-line" />
-            <div className="h-3 w-16 animate-pulse rounded-full bg-line" />
-            <div className="size-9 animate-pulse rounded-xl bg-paper" />
-          </div>
-        </div>
+    <div role="status" aria-label="جاري تحميل الصفحة" className="min-h-screen">
+      <div className="h-8 bg-ink" />
+      <div className="shell flex justify-center py-6">
+        <BrandMark />
       </div>
-
-      <main className="shell py-12">
-        <div className="space-y-8">
-          <div className="h-3 w-48 animate-pulse rounded-full bg-paper" />
-          <section className="surface overflow-hidden p-6 sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div className="aspect-square animate-pulse rounded-3xl bg-paper" />
-              <div className="space-y-5 py-4">
-                <div className="h-4 w-32 animate-pulse rounded-full bg-line" />
-                <div className="h-12 w-4/5 animate-pulse rounded-xl bg-paper" />
-                <div className="h-4 w-full animate-pulse rounded-full bg-line" />
-                <div className="h-4 w-2/3 animate-pulse rounded-full bg-line" />
-                <div className="h-16 w-2/5 animate-pulse rounded-2xl bg-paper" />
-                <div className="h-12 w-full animate-pulse rounded-xl bg-line" />
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-      <span className="sr-only">جاري التحميل، يرجى الانتظار</span>
+      <div aria-hidden className="shell grid animate-pulse grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="col-span-full mb-6 aspect-[1.72] rounded-3xl bg-paper sm:aspect-[3]" />
+        {Array.from({ length: 4 }, (_, index) => (
+          <div key={index}>
+            <div className="aspect-square rounded-2xl bg-paper" />
+            <div className="mt-4 h-4 w-4/5 rounded-full bg-line" />
+            <div className="mt-3 h-5 w-1/2 rounded-full bg-paper" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

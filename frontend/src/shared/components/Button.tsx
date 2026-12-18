@@ -23,11 +23,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const sizeClasses = {
-      xs: "h-8 px-3 text-[11px] rounded-lg gap-1.5",
-      sm: "h-10 px-4 text-xs rounded-xl gap-2",
-      md: "h-11 px-5 text-[13px] rounded-xl gap-2",
-      lg: "h-12 px-6 text-sm rounded-xl gap-2.5",
-      xl: "h-14 px-8 text-sm rounded-2xl gap-3",
+      xs: "h-8 px-3 text-[11px] rounded-full gap-1.5",
+      sm: "h-10 px-4 text-xs rounded-full gap-2",
+      md: "h-11 px-5 text-sm rounded-full gap-2",
+      lg: "h-12 px-6 text-sm rounded-full gap-2.5",
+      xl: "h-14 px-8 text-sm rounded-full gap-3",
     };
 
     const variantClasses = {
@@ -35,8 +35,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       secondary: "bg-paper text-black hover:bg-line font-bold",
       outline: "border border-ink/15 bg-surface text-ink hover:border-ink hover:text-ink font-semibold",
       ghost: "text-muted hover:bg-ink/5 hover:text-ink font-semibold",
-      danger: "bg-ink text-white hover:brightness-95 font-semibold",
-      success: "bg-ink text-white hover:brightness-95 font-semibold",
+      danger: "bg-red-700 text-white hover:brightness-95 font-semibold",
+      success: "bg-emerald-800 text-white hover:brightness-95 font-semibold",
     };
 
     return (
